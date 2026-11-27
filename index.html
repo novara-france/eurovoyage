@@ -4,88 +4,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EUROVOYAGE - Réservez vos billets d'avion et de train en Europe.">
 <title>EUROVOYAGE - Agence de voyages</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#17243b;background:#f5f8fc}
-header{background:#102c50;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
+header{background:#102c50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.logo{font-size:27px;font-weight:bold;letter-spacing:1px}
 .logo span{color:#f5bd45}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(120deg,#102c50,#1764a5);color:white;text-align:center;padding:75px 20px}
-.hero h1{font-size:38px;margin-bottom:18px}
-.hero p{font-size:18px;line-height:1.6}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.lang button{padding:9px 13px;border:1px solid white;border-radius:7px;background:transparent;color:white;cursor:pointer;font-weight:bold}
+.lang button.active{background:#f5bd45;color:#102c50;border-color:#f5bd45}
+.hero{text-align:center;padding:90px 20px;background:linear-gradient(120deg,#102c50,#17649b);color:white}
+.hero h1{font-size:40px;margin-bottom:20px}
+.hero p{font-size:19px;line-height:1.7}
 .container{max-width:900px;margin:35px auto;padding:0 18px}
-.card{background:white;padding:28px;border-radius:14px;margin-bottom:25px;box-shadow:0 4px 18px #102c5010}
-h2{margin-bottom:18px;color:#12375f}
-form{display:grid;gap:13px}
-input,select,textarea{width:100%;padding:14px;border:1px solid #ccd5df;border-radius:8px;font-size:16px}
-button,.whatsapp{background:#f0b83e;color:#142b47;padding:15px;border:0;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.card{background:white;padding:30px;border-radius:22px;margin-bottom:28px;box-shadow:0 8px 25px #142b5010}
+h2{color:#12375f;font-size:28px;margin-bottom:20px}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.service{background:#edf4fb;padding:22px;border-radius:10px;text-align:center}
-.service strong{display:block;margin-bottom:10px;font-size:18px}
-footer{background:#102c50;color:white;text-align:center;padding:30px 15px;line-height:2}
+.service{background:#edf4fb;padding:25px;border-radius:14px;text-align:center}
+.service strong{display:block;font-size:20px;margin-bottom:12px}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;padding:15px;border:1px solid #ccd6e3;border-radius:10px;font-size:16px;background:white;color:#17243b}
+label{font-weight:bold;color:#12375f}
+button.submit{background:#f5bd45;color:#102c50;border:0;padding:17px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+button.submit:hover{background:#e6aa2f}
+.contact p{line-height:1.8;margin-bottom:12px}
+footer{background:#102c50;color:white;text-align:center;padding:35px 15px;line-height:2}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero{padding:65px 18px}
+.hero h1{font-size:32px}
+.card{padding:23px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">EURO<span>VOYAGE</span></div>
+<div class="logo">EURO <span>VOYAGE</span></div>
+
 <nav>
-<a href="#accueil">Accueil</a>
-<a href="#services">Services</a>
-<a href="#reservation">Réservation</a>
-<a href="#contact">Contact</a>
+<a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
+<a href="#services" data-fr="Services" data-en="Services">Services</a>
+<a href="#reservation" data-fr="Réservation" data-en="Booking">Réservation</a>
+<a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
 </nav>
+
+<div class="lang">
+<button id="frBtn" class="active" onclick="setLanguage('fr')">🇫🇷 FR</button>
+<button id="enBtn" onclick="setLanguage('en')">🇬🇧 EN</button>
+</div>
 </header>
 
 <section class="hero" id="accueil">
-<h1>Voyagez en toute simplicité</h1>
-<p>Votre partenaire pour vos voyages en Europe.<br>Billets d'avion et de train au même endroit.</p>
+<h1 data-fr="Voyagez en toute simplicité"
+data-en="Travel with ease">Voyagez en toute simplicité</h1>
+
+<p data-fr="Votre partenaire pour vos voyages en Europe."
+data-en="Your partner for your European travels.">
+Votre partenaire pour vos voyages en Europe.
+</p>
+
+<p data-fr="Billets d'avion et de train au même endroit."
+data-en="Plane and train tickets all in one place.">
+Billets d'avion et de train au même endroit.
+</p>
 </section>
 
 <main class="container">
+
 <section class="card" id="services">
-<h2>Nos services</h2>
+<h2 data-fr="Nos services" data-en="Our services">Nos services</h2>
+
 <div class="services">
-<div class="service"><strong>✈️ Billets d'avion</strong>Réservez vos voyages en avion.</div>
-<div class="service"><strong>🚆 Billets de train</strong>Préparez vos déplacements en train.</div>
-<div class="service"><strong>🌍 Voyages en Europe</strong>Découvrez nos destinations européennes.</div>
+<div class="service">
+<strong data-fr="✈️ Billets d'avion" data-en="✈️ Plane tickets">✈️ Billets d'avion</strong>
+<span data-fr="Réservez vos vols." data-en="Book your flights.">Réservez vos vols.</span>
+</div>
+
+<div class="service">
+<strong data-fr="🚆 Billets de train" data-en="🚆 Train tickets">🚆 Billets de train</strong>
+<span data-fr="Organisez vos voyages en train." data-en="Plan your train journeys.">Organisez vos voyages en train.</span>
+</div>
+
+<div class="service">
+<strong data-fr="🌍 Voyages en Europe" data-en="🌍 Travel in Europe">🌍 Voyages en Europe</strong>
+<span data-fr="Découvrez nos destinations européennes." data-en="Discover European destinations.">Découvrez nos destinations européennes.</span>
+</div>
 </div>
 </section>
 
 <section class="card" id="reservation">
-<h2>Demande de réservation</h2>
-<p style="margin-bottom:18px">Remplissez le formulaire. Notre équipe vous contactera pour votre demande.</p>
+<h2 data-fr="Demande de réservation" data-en="Reservation request">Demande de réservation</h2>
+
+<p style="margin-bottom:20px;line-height:1.6"
+data-fr="Remplissez le formulaire. Notre équipe vous contactera concernant votre demande."
+data-en="Fill out the form. Our team will contact you regarding your request.">
+Remplissez le formulaire. Notre équipe vous contactera concernant votre demande.
+</p>
+
 <form action="https://formspree.io/f/mvkalyyo" method="POST">
-<input type="text" name="nom" placeholder="Nom et prénom" required>
-<input type="email" name="email" placeholder="Adresse e-mail" required>
-<input type="tel" name="telephone" placeholder="Téléphone">
+
+<input type="hidden" name="_subject" value="Nouvelle demande EUROVOYAGE">
+
+<label data-fr="Nom et prénom" data-en="First and last name">Nom et prénom</label>
+<input type="text" name="nom" required placeholder="Nom et prénom"
+data-ph-fr="Nom et prénom" data-ph-en="First and last name">
+
+<label data-fr="Adresse e-mail" data-en="Email address">Adresse e-mail</label>
+<input type="email" name="email" required placeholder="Adresse e-mail"
+data-ph-fr="Adresse e-mail" data-ph-en="Email address">
+
+<label data-fr="Téléphone" data-en="Phone">Téléphone</label>
+<input type="tel" name="telephone" required placeholder="Téléphone"
+data-ph-fr="Téléphone" data-ph-en="Phone">
+
+<label data-fr="Type de transport" data-en="Type of transport">Type de transport</label>
 <select name="transport" required>
-<option value="">Type de transport</option>
-<option>Avion</option>
-<option>Train</option>
+<option value="" data-fr="Choisir un transport" data-en="Choose transport">Choisir un transport</option>
+<option value="Avion" data-fr="Avion" data-en="Plane">Avion</option>
+<option value="Train" data-fr="Train" data-en="Train">Train</option>
 </select>
-<input type="text" name="depart" placeholder="Ville de départ" required>
-<input type="text" name="destination" placeholder="Destination" required>
-<label>Date de départ</label>
+
+<label data-fr="Ville de départ" data-en="Departure city">Ville de départ</label>
+<input type="text" name="depart" required placeholder="Ville de départ"
+data-ph-fr="Ville de départ" data-ph-en="Departure city">
+
+<label data-fr="Destination" data-en="Destination">Destination</label>
+<input type="text" name="destination" required placeholder="Destination"
+data-ph-fr="Destination" data-ph-en="Destination">
+
+<label data-fr="Date de départ" data-en="Departure date">Date de départ</label>
 <input type="date" name="date_depart" required>
-<input type="number" name="voyageurs" placeholder="Nombre de voyageurs" min="1" value="1">
-<textarea name="message" rows="4" placeholder="Votre message"></textarea>
-<button type="submit">Envoyer ma demande</button>
+
+<label data-fr="Nombre de voyageurs" data-en="Number of passengers">Nombre de voyageurs</label>
+<input type="number" name="voyageurs" min="1" value="1" required>
+
+<label data-fr="Votre message" data-en="Your message">Votre message</label>
+<textarea name="message" rows="4" placeholder="Votre message"
+data-ph-fr="Votre message" data-ph-en="Your message"></textarea>
+
+<button class="submit" type="submit"
+data-fr="Envoyer ma demande"
+data-en="Submit my request">Envoyer ma demande</button>
+
 </form>
 </section>
 
-<section class="card" id="contact">
-<h2>Contactez-nous</h2>
-<p>EUROVOYAGE – Agence de voyages en ligne</p>
-<p style="margin-top:12px">Pour toute question concernant votre voyage, contactez notre équipe.</p>
+<section class="card contact" id="contact">
+<h2 data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</h2>
+
+<p><strong>EUROVOYAGE</strong> –
+<span data-fr="Agence de voyages en ligne"
+data-en="Online Travel Agency">Agence de voyages en ligne</span></p>
+
+<p data-fr="Pour toute question concernant votre voyage, veuillez contacter notre équipe."
+data-en="For any questions regarding your trip, please contact our team.">
+Pour toute question concernant votre voyage, veuillez contacter notre équipe.
+</p>
 </section>
+
 </main>
 
 <footer>
 <strong>EUROVOYAGE</strong><br>
-Votre voyage commence ici.<br>
-© 2026 EUROVOYAGE – Tous droits réservés.
+<span data-fr="Votre voyage commence ici."
+data-en="Your journey starts here.">Votre voyage commence ici.</span><br>
+© 2026 EUROVOYAGE – All rights reserved.
 </footer>
+
+<script>
+function setLanguage(lang){
+document.documentElement.lang=lang;
+
+document.querySelectorAll('[data-fr]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+lang);
+});
+
+document.querySelectorAll('[data-ph-fr]').forEach(el=>{
+el.placeholder=el.getAttribute('data-ph-'+lang);
+});
+
+document.querySelectorAll('option[data-fr]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+lang);
+});
+
+document.getElementById('frBtn').classList.toggle('active',lang==='fr');
+document.getElementById('enBtn').classList.toggle('active',lang==='en');
+}
+</script>
+
 </body>
 </html>
