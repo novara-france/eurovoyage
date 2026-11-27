@@ -4,41 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="EUROVOYAGE - Réservez vos billets d'avion et de train en Europe.">
-<title>EUROVOYAGE - Agence de voyages</title>
+<meta name="description" content="EUROVOYAGE - Recherchez vos billets d'avion et de train en Europe.">
+<title>EUROVOYAGE | Voyagez simplement</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
-header{background:#102c50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
-.logo{font-size:27px;font-weight:bold;letter-spacing:1px}
-.logo span{color:#f5bd45}
-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold}
-.lang button{padding:9px 13px;border:1px solid white;border-radius:7px;background:transparent;color:white;cursor:pointer;font-weight:bold}
-.lang button.active{background:#f5bd45;color:#102c50;border-color:#f5bd45}
-.hero{text-align:center;padding:90px 20px;background:linear-gradient(120deg,#102c50,#17649b);color:white}
-.hero h1{font-size:40px;margin-bottom:20px}
-.hero p{font-size:19px;line-height:1.7}
-.container{max-width:900px;margin:35px auto;padding:0 18px}
-.card{background:white;padding:30px;border-radius:22px;margin-bottom:28px;box-shadow:0 8px 25px #142b5010}
-h2{color:#12375f;font-size:28px;margin-bottom:20px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.service{background:#edf4fb;padding:25px;border-radius:14px;text-align:center}
-.service strong{display:block;font-size:20px;margin-bottom:12px}
-form{display:grid;gap:14px}
-input,select,textarea{width:100%;padding:15px;border:1px solid #ccd6e3;border-radius:10px;font-size:16px;background:white;color:#17243b}
-label{font-weight:bold;color:#12375f}
-button.submit{background:#f5bd45;color:#102c50;border:0;padding:17px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
-button.submit:hover{background:#e6aa2f}
-.contact p{line-height:1.8;margin-bottom:12px}
-footer{background:#102c50;color:white;text-align:center;padding:35px 15px;line-height:2}
-@media(max-width:600px){
-header{justify-content:center}
-nav{justify-content:center}
-.hero{padding:65px 18px}
-.hero h1{font-size:32px}
-.card{padding:23px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #17233d;
+  line-height: 1.6;
+}
+
+header {
+  background: #071b3a;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #f3b847;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #f3b847;
+}
+
+.lang {
+  background: #f3b847;
+  color: #071b3a;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(120deg, #071b3a, #164c82);
+  color: white;
+  padding: 75px 6%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #dce8f7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.hero .cta {
+  display: inline-block;
+  margin-top: 25px;
+  background: #f3b847;
+  color: #071b3a;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1050px;
+  margin: 45px auto;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 13px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+h2 {
+  color: #102d52;
+  margin-bottom: 15px;
+  font-size: 25px;
+}
+
+.intro {
+  text-align: center;
+}
+
+.intro p {
+  color: #56647a;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.field input,
+.field select,
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d6dce6;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-blue {
+  background: #123d70;
+  color: white;
+}
+
+.btn-yellow {
+  background: #f3b847;
+  color: #071b3a;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.service {
+  background: #f5f7fb;
+  padding: 22px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.service .emoji {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.service h3 {
+  margin-bottom: 8px;
+  color: #123d70;
+}
+
+.service p {
+  font-size: 14px;
+  color: #667085;
+}
+
+.contact-form {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.note {
+  font-size: 12px;
+  color: #68758a;
+  margin-top: 15px;
+}
+
+footer {
+  background: #071b3a;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #dce8f7;
+  margin: 5px;
+}
+
+@media(max-width: 650px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .search-grid,
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 55px 5%;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .buttons .btn {
+    width: 100%;
+  }
 }
 </style>
 </head>
@@ -46,611 +283,281 @@ nav{justify-content:center}
 <body>
 
 <header>
-<div class="logo">EURO <span>VOYAGE</span></div>
+  <div class="logo">EURO<span>VOYAGE</span></div>
 
-<nav>
-<a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
-<a href="#services" data-fr="Services" data-en="Services">Services</a>
-<a href="#reservation" data-fr="Réservation" data-en="Booking">Réservation</a>
-<a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
-</nav>
-
-<div class="lang">
-<button id="frBtn" class="active" onclick="setLanguage('fr')">🇫🇷 FR</button>
-<button id="enBtn" onclick="setLanguage('en')">🇬🇧 EN</button>
-</div>
+  <nav>
+    <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
+    <a href="#services" data-fr="Services" data-en="Services">Services</a>
+    <a href="#recherche" data-fr="Billets" data-en="Tickets">Billets</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    <button class="lang" onclick="changeLanguage()" id="languageButton">EN</button>
+  </nav>
 </header>
 
 <section class="hero" id="accueil">
-<h1 data-fr="Voyagez en toute simplicité"
-data-en="Travel with ease">Voyagez en toute simplicité</h1>
+  <h1 data-fr="Voyagez en toute simplicité"
+      data-en="Travel with ease">
+    Voyagez en toute simplicité
+  </h1>
 
-<p data-fr="Votre partenaire pour vos voyages en Europe."
-data-en="Your partner for your European travels.">
-Votre partenaire pour vos voyages en Europe.
-</p>
+  <p data-fr="Découvrez les possibilités de voyage en Europe. Recherchez vos billets d'avion et de train facilement."
+     data-en="Discover travel options across Europe. Easily search for flight and train tickets.">
+    Découvrez les possibilités de voyage en Europe.
+    Recherchez vos billets d'avion et de train facilement.
+  </p>
 
-<p data-fr="Billets d'avion et de train au même endroit."
-data-en="Plane and train tickets all in one place.">
-Billets d'avion et de train au même endroit.
-</p>
+  <a href="#recherche" class="cta"
+     data-fr="Rechercher un billet"
+     data-en="Search tickets">
+    Rechercher un billet
+  </a>
 </section>
 
 <main class="container">
 
-<section class="card" id="services">
-<h2 data-fr="Nos services" data-en="Our services">Nos services</h2>
+<section class="card intro" id="services">
+  <h2 data-fr="Bienvenue chez EUROVOYAGE"
+      data-en="Welcome to EUROVOYAGE">
+    Bienvenue chez EUROVOYAGE
+  </h2>
 
-<div class="services">
-<div class="service">
-<strong data-fr="✈️ Billets d'avion" data-en="✈️ Plane tickets">✈️ Billets d'avion</strong>
-<span data-fr="Réservez vos vols." data-en="Book your flights.">Réservez vos vols.</span>
-</div>
-
-<div class="service">
-<strong data-fr="🚆 Billets de train" data-en="🚆 Train tickets">🚆 Billets de train</strong>
-<span data-fr="Organisez vos voyages en train." data-en="Plan your train journeys.">Organisez vos voyages en train.</span>
-</div>
-
-<div class="service">
-<strong data-fr="🌍 Voyages en Europe" data-en="🌍 Travel in Europe">🌍 Voyages en Europe</strong>
-<span data-fr="Découvrez nos destinations européennes." data-en="Discover European destinations.">Découvrez nos destinations européennes.</span>
-</div>
-</div>
-</section>
-  
-  
-
-<section class="card" id="reservation">
-<h2 data-fr="Demande de réservation" data-en="Reservation request">Demande de réservation</h2>
-
-<p style="margin-bottom:20px;line-height:1.6"
-data-fr="Remplissez le formulaire. Notre équipe vous contactera concernant votre demande."
-data-en="Fill out the form. Our team will contact you regarding your request.">
-Remplissez le formulaire. Notre équipe vous contactera concernant votre demande.
-</p>
-  
-
-<form action="https://formspree.io/f/mvkalyyo" method="POST">
-
-<input type="hidden" name="_subject" value="Nouvelle demande EUROVOYAGE">
-
-<label data-fr="Nom et prénom" data-en="First and last name">Nom et prénom</label>
-<input type="text" name="nom" required placeholder="Nom et prénom"
-data-ph-fr="Nom et prénom" data-ph-en="First and last name">
-
-<label data-fr="Adresse e-mail" data-en="Email address">Adresse e-mail</label>
-<input type="email" name="email" required placeholder="Adresse e-mail"
-data-ph-fr="Adresse e-mail" data-ph-en="Email address">
-
-<label data-fr="Téléphone" data-en="Phone">Téléphone</label>
-<input type="tel" name="telephone" required placeholder="Téléphone"
-data-ph-fr="Téléphone" data-ph-en="Phone">
-
-<label data-fr="Type de transport" data-en="Type of transport">Type de transport</label>
-<select name="transport" required>
-<option value="" data-fr="Choisir un transport" data-en="Choose transport">Choisir un transport</option>
-<option value="Avion" data-fr="Avion" data-en="Plane">Avion</option>
-<option value="Train" data-fr="Train" data-en="Train">Train</option>
-</select>
-
-<label data-fr="Ville de départ" data-en="Departure city">Ville de départ</label>
-<input type="text" name="depart" required placeholder="Ville de départ"
-data-ph-fr="Ville de départ" data-ph-en="Departure city">
-
-<label data-fr="Destination" data-en="Destination">Destination</label>
-<input type="text" name="destination" required placeholder="Destination"
-data-ph-fr="Destination" data-ph-en="Destination">
-
-<label data-fr="Date de départ" data-en="Departure date">Date de départ</label>
-<input type="date" name="date_depart" required>
-
-<label data-fr="Nombre de voyageurs" data-en="Number of passengers">Nombre de voyageurs</label>
-<input type="number" name="voyageurs" min="1" value="1" required>
-
-<label data-fr="Votre message" data-en="Your message">Votre message</label>
-<textarea name="message" rows="4" placeholder="Votre message"
-data-ph-fr="Votre message" data-ph-en="Your message"></textarea>
-
-<button class="submit" type="submit"
-data-fr="Envoyer ma demande"
-data-en="Submit my request">Envoyer ma demande</button>
-
-</form>
-</section>
-  
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
+  <p data-fr="Votre espace de recherche de voyages en Europe. Comparez les possibilités et trouvez le trajet qui vous convient."
+     data-en="Your travel search space in Europe. Compare options and find the journey that suits you.">
+    Votre espace de recherche de voyages en Europe.
+    Comparez les possibilités et trouvez le trajet qui vous convient.
   </p>
 
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
+  <div class="services">
+    <div class="service">
+      <div class="emoji">✈️</div>
+      <h3 data-fr="Voyages en avion" data-en="Flights">
+        Voyages en avion
+      </h3>
+      <p data-fr="Recherchez des vols vers vos destinations préférées."
+         data-en="Search flights to your favorite destinations.">
+        Recherchez des vols vers vos destinations préférées.
+      </p>
+    </div>
 
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
+    <div class="service">
+      <div class="emoji">🚆</div>
+      <h3 data-fr="Voyages en train" data-en="Train travel">
+        Voyages en train
+      </h3>
+      <p data-fr="Découvrez les trajets ferroviaires en Europe."
+         data-en="Discover train routes across Europe.">
+        Découvrez les trajets ferroviaires en Europe.
+      </p>
+    </div>
+
+    <div class="service">
+      <div class="emoji">🌍</div>
+      <h3 data-fr="Destinations en Europe" data-en="European destinations">
+        Destinations en Europe
+      </h3>
+      <p data-fr="Préparez vos déplacements en toute simplicité."
+         data-en="Plan your journeys with ease.">
+        Préparez vos déplacements en toute simplicité.
+      </p>
+    </div>
+  </div>
 </section>
 
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
 <section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
+  <h2 data-fr="🔎 Rechercher un billet"
+      data-en="🔎 Search for a ticket">
+    🔎 Rechercher un billet
+  </h2>
 
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
+  <p data-fr="Indiquez votre trajet et choisissez votre moyen de transport."
+     data-en="Enter your journey and choose your means of transport.">
+    Indiquez votre trajet et choisissez votre moyen de transport.
   </p>
 
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
+  <form id="travelForm">
+    <div class="search-grid">
 
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
+      <div class="field">
+        <label for="from" data-fr="Ville de départ"
+               data-en="Departure city">Ville de départ</label>
+        <input id="from" type="text"
+               placeholder="Ex : Nice" required>
+      </div>
+
+      <div class="field">
+        <label for="to" data-fr="Ville d'arrivée"
+               data-en="Destination city">Ville d'arrivée</label>
+        <input id="to" type="text"
+               placeholder="Ex : Paris" required>
+      </div>
+
+      <div class="field">
+        <label for="date" data-fr="Date du départ"
+               data-en="Departure date">Date du départ</label>
+        <input id="date" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="passengers" data-fr="Nombre de voyageurs"
+               data-en="Number of passengers">Nombre de voyageurs</label>
+        <select id="passengers">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn btn-blue"
+              onclick="searchTicket('avion')"
+              data-fr="✈️ Rechercher un billet d'avion"
+              data-en="✈️ Search flights">
+        ✈️ Rechercher un billet d'avion
+      </button>
+
+      <button type="button" class="btn btn-yellow"
+              onclick="searchTicket('train')"
+              data-fr="🚆 Rechercher un billet de train"
+              data-en="🚆 Search train tickets">
+        🚆 Rechercher un billet de train
+      </button>
+    </div>
+  </form>
+
+  <p class="note"
+     data-fr="Les recherches vous dirigent vers des plateformes externes. Les tarifs et disponibilités sont à vérifier sur leurs sites."
+     data-en="Searches redirect you to external platforms. Check prices and availability on their websites.">
+    Les recherches vous dirigent vers des plateformes externes.
+    Les tarifs et disponibilités sont à vérifier sur leurs sites.
+  </p>
 </section>
 
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
+<section class="card" id="contact">
+  <h2 data-fr="📩 Contactez-nous"
+      data-en="📩 Contact us">
+    📩 Contactez-nous
+  </h2>
 
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
+  <p data-fr="Une question ou une demande d'information ? Envoyez-nous un message."
+     data-en="Have a question or need information? Send us a message.">
+    Une question ou une demande d'information ?
+    Envoyez-nous un message.
   </p>
 
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
-</section>
-
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
-  </p>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
-</section>
-
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
-  </p>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
-
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
-  </p>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
-</section>
-
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
-  </p>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
-
-<section class="card" id="recherche">
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>
-    Retrouvez les billets d'avion et de train
-    en utilisant les informations de votre demande.
-  </p>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('avion')">
-    ✈️ Rechercher un billet d'avion
-  </button>
-
-  <button type="button" class="submit"
-    onclick="searchTicket('train')">
-    🚆 Rechercher un billet de train
-  </button>
-</section>
-
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-
-<script>
-function searchTicket(type) {
-  const form = document.querySelector('form');
-
-  const from = form.elements.namedItem('depart').value.trim();
-  const to = form.elements.namedItem('destination').value.trim();
-  const date = form.elements.namedItem('date_depart').value;
-  const passengers = form.elements.namedItem('voyageurs').value;
-
-  if (!from || !to || !date) {
-    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
-    return;
-  }
-
-  let url;
-
-  if (type === 'avion') {
-    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
-    url = 'https://www.google.com/travel/flights?q='
-      + encodeURIComponent(query);
-  } else {
-    url = 'https://www.thetrainline.com/search/'
-      + encodeURIComponent(from) + '/'
-      + encodeURIComponent(to) + '/'
-      + encodeURIComponent(date);
-  }
-
-  window.open(url, '_blank');
-}
-</script>
-
-  <h2>🔎 Rechercher un billet</h2>
-
-  <p>Comparez les possibilités de voyage en avion et en train.</p>
-
-  <a href="https://www.google.com/travel/flights"
-     target="_blank"
-     class="submit"
-     style="display:block;text-align:center;text-decoration:none;margin-bottom:15px;">
-     ✈️ Rechercher un billet d'avion
-  </a>
-
-  <a href="https://www.thetrainline.com/"
-     target="_blank"
-     class="submit"
-     style="display:block;text-align:center;text-decoration:none;">
-     🚆 Rechercher un billet de train
-  </a>
-</section>
-
-<section class="card contact" id="contact">
-<h2 data-fr="Contactez-nous" data-en="Contact us">Contactez-nous</h2>
-
-<p><strong>EUROVOYAGE</strong> –
-<span data-fr="Agence de voyages en ligne"
-data-en="Online Travel Agency">Agence de voyages en ligne</span></p>
-
-<p data-fr="Pour toute question concernant votre voyage, veuillez contacter notre équipe."
-data-en="For any questions regarding your trip, please contact our team.">
-Pour toute question concernant votre voyage, veuillez contacter notre équipe.
-</p>
+  <form class="contact-form"
+        action="https://formspree.io/f/mvkalyyo"
+        method="POST">
+
+    <input type="text" name="name"
+           placeholder="Votre nom" required
+           data-fr-placeholder="Votre nom"
+           data-en-placeholder="Your name">
+
+    <input type="email" name="email"
+           placeholder="Votre adresse e-mail" required
+           data-fr-placeholder="Votre adresse e-mail"
+           data-en-placeholder="Your email address">
+
+    <input type="text" name="subject"
+           placeholder="Sujet"
+           data-fr-placeholder="Sujet"
+           data-en-placeholder="Subject">
+
+    <textarea name="message"
+              placeholder="Votre message..."
+              required
+              data-fr-placeholder="Votre message..."
+              data-en-placeholder="Your message..."></textarea>
+
+    <button type="submit" class="btn btn-blue"
+            data-fr="Envoyer ma demande"
+            data-en="Send my request">
+      Envoyer ma demande
+    </button>
+  </form>
 </section>
 
 </main>
 
 <footer>
-<strong>EUROVOYAGE</strong><br>
-<span data-fr="Votre voyage commence ici."
-data-en="Your journey starts here.">Votre voyage commence ici.</span><br>
-© 2026 EUROVOYAGE – All rights reserved.
+  <div class="logo">EURO<span>VOYAGE</span></div>
+  <p data-fr="Votre voyage commence ici."
+     data-en="Your journey starts here.">
+    Votre voyage commence ici.
+  </p>
+  <p>© 2026 EUROVOYAGE - Tous droits réservés</p>
+  <p>Nice, France</p>
 </footer>
 
 <script>
-function setLanguage(lang){
-document.documentElement.lang=lang;
+let currentLanguage = "fr";
 
-document.querySelectorAll('[data-fr]').forEach(el=>{
-el.textContent=el.getAttribute('data-'+lang);
-});
+function changeLanguage() {
+  currentLanguage = currentLanguage === "fr" ? "en" : "fr";
 
-document.querySelectorAll('[data-ph-fr]').forEach(el=>{
-el.placeholder=el.getAttribute('data-ph-'+lang);
-});
+  document.documentElement.lang = currentLanguage;
 
-document.querySelectorAll('option[data-fr]').forEach(el=>{
-el.textContent=el.getAttribute('data-'+lang);
-});
+  document.querySelectorAll("[data-fr]").forEach(element => {
+    element.textContent = element.getAttribute(
+      "data-" + currentLanguage
+    );
+  });
 
-document.getElementById('frBtn').classList.toggle('active',lang==='fr');
-document.getElementById('enBtn').classList.toggle('active',lang==='en');
+  document.querySelectorAll("[data-fr-placeholder]").forEach(element => {
+    element.placeholder = element.getAttribute(
+      "data-" + currentLanguage + "-placeholder"
+    );
+  });
+
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "fr" ? "EN" : "FR";
 }
+
+function searchTicket(type) {
+  const from = document.getElementById("from").value.trim();
+  const to = document.getElementById("to").value.trim();
+  const date = document.getElementById("date").value;
+  const passengers = document.getElementById("passengers").value;
+
+  if (!from || !to || !date) {
+    alert(
+      currentLanguage === "fr"
+      ? "Veuillez remplir la ville de départ, la destination et la date."
+      : "Please enter departure city, destination and date."
+    );
+    return;
+  }
+
+  if (from.toLowerCase() === to.toLowerCase()) {
+    alert(
+      currentLanguage === "fr"
+      ? "La ville de départ et d'arrivée doivent être différentes."
+      : "Departure and destination cities must be different."
+    );
+    return;
+  }
+
+  const query = type === "avion"
+    ? `Flights from ${from} to ${to} on ${date}, ${passengers} passengers`
+    : `Train tickets from ${from} to ${to} on ${date}, ${passengers} passengers Trainline`;
+
+  const url = type === "avion"
+    ? "https://www.google.com/travel/flights?q=" + encodeURIComponent(query)
+    : "https://www.google.com/search?q=" + encodeURIComponent(query);
+
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+document.getElementById("date").min =
+  new Date().toISOString().split("T")[0];
 </script>
-
-<a
-  href="https://wa.me/33780105565?text=Bonjour%20EUROVOYAGE%2C%20je%20souhaite%20des%20informations%20sur%20un%20voyage."
-  class="whatsapp-button"
-  target="_blank"
-  rel="noopener"
-  aria-label="Contact EUROVOYAGE sur WhatsApp">
-  WhatsApp 💬
-</a>
-
-<style>
-.whatsapp-button {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9999;
-  background: #25D366;
-  color: white;
-  padding: 15px 22px;
-  border-radius: 50px;
-  font-weight: bold;
-  font-family: Arial, sans-serif;
-  text-decoration: none;
-  box-shadow: 0 4px 15px rgba(0,0,0,.2);
-}
-.whatsapp-button:hover {
-  background: #128C7E;
-}
-</style>
-</body>
-</html>
 
 </body>
 </html>
