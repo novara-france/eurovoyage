@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUROVOYAGE - Agence de voyages</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#17243b;background:#f5f8fc}
+header{background:#102c50;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#f5bd45}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102c50,#1764a5);color:white;text-align:center;padding:75px 20px}
+.hero h1{font-size:38px;margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.6}
+.container{max-width:900px;margin:35px auto;padding:0 18px}
+.card{background:white;padding:28px;border-radius:14px;margin-bottom:25px;box-shadow:0 4px 18px #102c5010}
+h2{margin-bottom:18px;color:#12375f}
+form{display:grid;gap:13px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #ccd5df;border-radius:8px;font-size:16px}
+button,.whatsapp{background:#f0b83e;color:#142b47;padding:15px;border:0;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.service{background:#edf4fb;padding:22px;border-radius:10px;text-align:center}
+.service strong{display:block;margin-bottom:10px;font-size:18px}
+footer{background:#102c50;color:white;text-align:center;padding:30px 15px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EURO<span>VOYAGE</span></div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#services">Services</a>
+<a href="#reservation">Réservation</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="accueil">
+<h1>Voyagez en toute simplicité</h1>
+<p>Votre partenaire pour vos voyages en Europe.<br>Billets d'avion et de train au même endroit.</p>
+</section>
+
+<main class="container">
+<section class="card" id="services">
+<h2>Nos services</h2>
+<div class="services">
+<div class="service"><strong>✈️ Billets d'avion</strong>Réservez vos voyages en avion.</div>
+<div class="service"><strong>🚆 Billets de train</strong>Préparez vos déplacements en train.</div>
+<div class="service"><strong>🌍 Voyages en Europe</strong>Découvrez nos destinations européennes.</div>
+</div>
+</section>
+
+<section class="card" id="reservation">
+<h2>Demande de réservation</h2>
+<p style="margin-bottom:18px">Remplissez le formulaire. Notre équipe vous contactera pour votre demande.</p>
+<form action="https://formspree.io/f/mvkalyyo" method="POST">
+<input type="text" name="nom" placeholder="Nom et prénom" required>
+<input type="email" name="email" placeholder="Adresse e-mail" required>
+<input type="tel" name="telephone" placeholder="Téléphone">
+<select name="transport" required>
+<option value="">Type de transport</option>
+<option>Avion</option>
+<option>Train</option>
+</select>
+<input type="text" name="depart" placeholder="Ville de départ" required>
+<input type="text" name="destination" placeholder="Destination" required>
+<label>Date de départ</label>
+<input type="date" name="date_depart" required>
+<input type="number" name="voyageurs" placeholder="Nombre de voyageurs" min="1" value="1">
+<textarea name="message" rows="4" placeholder="Votre message"></textarea>
+<button type="submit">Envoyer ma demande</button>
+</form>
+</section>
+
+<section class="card" id="contact">
+<h2>Contactez-nous</h2>
+<p>EUROVOYAGE – Agence de voyages en ligne</p>
+<p style="margin-top:12px">Pour toute question concernant votre voyage, contactez notre équipe.</p>
+</section>
+</main>
+
+<footer>
+<strong>EUROVOYAGE</strong><br>
+Votre voyage commence ici.<br>
+© 2026 EUROVOYAGE – Tous droits réservés.
+</footer>
+</body>
+</html>
