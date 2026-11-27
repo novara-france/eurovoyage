@@ -158,7 +158,107 @@ data-en="Submit my request">Envoyer ma demande</button>
 
 </form>
 </section>
-  <section class="card" id="recherche">
+  
+<section class="card" id="recherche">
+  <h2>🔎 Rechercher un billet</h2>
+
+  <p>
+    Retrouvez les billets d'avion et de train
+    en utilisant les informations de votre demande.
+  </p>
+
+  <button type="button" class="submit"
+    onclick="searchTicket('avion')">
+    ✈️ Rechercher un billet d'avion
+  </button>
+
+  <button type="button" class="submit"
+    onclick="searchTicket('train')">
+    🚆 Rechercher un billet de train
+  </button>
+
+<section class="card" id="recherche">
+  <h2>🔎 Rechercher un billet</h2>
+
+  <p>
+    Retrouvez les billets d'avion et de train
+    en utilisant les informations de votre demande.
+  </p>
+
+  <button type="button" class="submit"
+    onclick="searchTicket('avion')">
+    ✈️ Rechercher un billet d'avion
+  </button>
+
+  <button type="button" class="submit"
+    onclick="searchTicket('train')">
+    🚆 Rechercher un billet de train
+  </button>
+</section>
+
+<script>
+function searchTicket(type) {
+  const form = document.querySelector('form');
+
+  const from = form.elements.namedItem('depart').value.trim();
+  const to = form.elements.namedItem('destination').value.trim();
+  const date = form.elements.namedItem('date_depart').value;
+  const passengers = form.elements.namedItem('voyageurs').value;
+
+  if (!from || !to || !date) {
+    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
+    return;
+  }
+
+  let url;
+
+  if (type === 'avion') {
+    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
+    url = 'https://www.google.com/travel/flights?q='
+      + encodeURIComponent(query);
+  } else {
+    url = 'https://www.thetrainline.com/search/'
+      + encodeURIComponent(from) + '/'
+      + encodeURIComponent(to) + '/'
+      + encodeURIComponent(date);
+  }
+
+  window.open(url, '_blank');
+}
+</script>
+
+
+<script>
+function searchTicket(type) {
+  const form = document.querySelector('form');
+
+  const from = form.elements.namedItem('depart').value.trim();
+  const to = form.elements.namedItem('destination').value.trim();
+  const date = form.elements.namedItem('date_depart').value;
+  const passengers = form.elements.namedItem('voyageurs').value;
+
+  if (!from || !to || !date) {
+    alert('Veuillez remplir la ville de départ, la destination et la date dans le formulaire de réservation.');
+    return;
+  }
+
+  let url;
+
+  if (type === 'avion') {
+    const query = `Flights from ${from} to ${to} on ${date} for ${passengers} passengers`;
+    url = 'https://www.google.com/travel/flights?q='
+      + encodeURIComponent(query);
+  } else {
+    url = 'https://www.thetrainline.com/search/'
+      + encodeURIComponent(from) + '/'
+      + encodeURIComponent(to) + '/'
+      + encodeURIComponent(date);
+  }
+
+  window.open(url, '_blank');
+}
+</script>
+
   <h2>🔎 Rechercher un billet</h2>
 
   <p>Comparez les possibilités de voyage en avion et en train.</p>
