@@ -3,257 +3,439 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b33">
-<meta name="description" content="EURO TRAVEL - Votre agence de voyage en Europe.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07182c">
 <title>EURO TRAVEL | Votre voyage commence ici</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#071b33;--gold:#d8ad62;--cream:#f7f5f0;--ink:#17283b;--muted:#647386}
+:root{--navy:#07182c;--gold:#d7ad68;--cream:#f7f5f0;--ink:#192b3d;--muted:#718092}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
 a{text-decoration:none;color:inherit}
-.container{width:min(1160px,92%);margin:auto}
-header{position:absolute;top:0;left:0;width:100%;z-index:5;color:white;border-bottom:1px solid #ffffff25}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:2px}
-.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}
-nav{display:flex;gap:25px;font-size:13px;font-weight:600}
+button,input,select,textarea{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+header{position:absolute;top:0;width:100%;z-index:10;color:white;border-bottom:1px solid #ffffff25}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px;font-size:18px}
+.brand-mark{width:39px;height:39px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}
+nav{display:flex;gap:20px;font-size:12px;font-weight:700}
 nav a:hover{color:var(--gold)}
-.btn{display:inline-block;padding:14px 21px;background:var(--gold);color:var(--navy);font-weight:700;border-radius:4px;border:0;cursor:pointer}
-.hero{min-height:690px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(4,19,37,.88),rgba(4,19,37,.35)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85") center/cover}
-.hero-content{padding-top:100px;max-width:690px}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;color:white;border:1px solid #ffffff70;padding:9px;border-radius:4px}
+.lang option{color:#07182c}
+.btn{display:inline-block;padding:13px 19px;background:var(--gold);color:var(--navy);font-weight:700;border:0;border-radius:4px;cursor:pointer}
+.menu{display:none;background:none;border:0;color:white;font-size:27px}
+.hero{min-height:700px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#03101fe8,#03101f55),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85") center/cover}
+.hero-content{max-width:720px;padding:145px 0 100px}
 .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
-h1{font-size:clamp(44px,7vw,76px);line-height:1.06;margin:20px 0}
-.hero p{font-size:17px;line-height:1.8;color:#e2e8ef;max-width:560px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn-outline{border:1px solid #ffffff8a;color:white;background:#ffffff12}
-.trust{display:flex;gap:25px;flex-wrap:wrap;margin-top:40px;font-size:12px}
-.trust span:before{content:"✓";color:var(--gold);margin-right:8px}
-.booking-wrap{margin-top:-55px;position:relative;z-index:2}
-.booking{background:white;padding:27px;border-radius:8px;box-shadow:0 18px 55px #071b3318}
-.booking-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
-.booking h2{font-size:25px;margin:0}
-.tabs{display:flex;gap:8px}
-.tab{padding:9px 15px;border:1px solid #dce2e8;border-radius:4px;background:white;cursor:pointer}
+h1{font-size:clamp(45px,7vw,76px);line-height:1.05;margin:20px 0}
+.hero p{max-width:580px;color:#e0e7ef;line-height:1.8}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-outline{border:1px solid white;background:transparent;color:white}
+.hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;font-size:12px}
+.hero-points span:before{content:"✓ ";color:var(--gold)}
+.booking-wrap{position:relative;margin-top:-60px;z-index:3}
+.booking{background:white;padding:25px;border-radius:8px;box-shadow:0 18px 55px #07182c18}
+.booking-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.booking-head h2{font-size:25px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{border:1px solid #e5e8ec;background:white;padding:10px 13px;border-radius:4px;cursor:pointer;font-size:12px}
 .tab.active{background:var(--navy);color:white}
-.fields{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px}
-.field label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:7px}
-.field input,.field select{width:100%;padding:14px 12px;border:1px solid #dce2e8;border-radius:4px;font:inherit}
-.search-btn{align-self:end;padding:15px 20px;background:var(--gold);border:0;border-radius:4px;font-weight:700;cursor:pointer}
-.notice{font-size:11px;color:#8b96a3;margin-top:12px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:13px 10px;border:1px solid #dfe4e9;border-radius:4px;background:white;color:var(--ink);min-width:0}
+.booking-submit{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:15px;flex-wrap:wrap}
+.booking-submit small{font-size:11px;color:var(--muted)}
+.submit-btn{padding:14px 22px;background:var(--gold);color:var(--navy);border:0;border-radius:4px;font-weight:700;cursor:pointer}
+.note{font-size:10px;color:#8b96a3;line-height:1.6}
 section{padding:85px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 42px}
-.section-head h2{font-size:clamp(32px,4vw,46px);margin:12px 0}
-.section-head p{color:var(--muted);line-height:1.7}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.service{background:white;padding:30px;border-radius:7px;border:1px solid #e9e7e1}
-.service-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f5ead7;font-size:22px}
-.service h3{font-size:23px;margin:20px 0 10px}
-.service p{color:var(--muted);line-height:1.7;font-size:14px}
+.section-head{text-align:center;max-width:680px;margin:0 auto 40px}
+.section-head h2{font-size:clamp(31px,4vw,44px);margin:12px 0}
+.section-head p{color:var(--muted);line-height:1.75;font-size:14px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service{background:white;border:1px solid #ece9e2;padding:24px;border-radius:7px}
+.service-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f5ead8;font-size:22px}
+.service h3{font-size:21px;margin:18px 0 8px}
+.service p{font-size:13px;color:var(--muted);line-height:1.7}
 .destinations{background:var(--navy);color:white}
-.destinations .section-head p{color:#c3ced9}
-.places{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.place{height:280px;border-radius:7px;overflow:hidden;position:relative;background-size:cover;background-position:center}
-.place:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.place h3{position:absolute;z-index:1;bottom:17px;left:19px;font-size:25px}
-.why{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.destinations .section-head p{color:#c1ccd7}
+.destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.destination{height:270px;position:relative;border-radius:7px;overflow:hidden;background-position:center;background-size:cover}
+.destination:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#000b)}
+.destination strong{position:absolute;z-index:1;bottom:18px;left:19px;font:600 25px "Playfair Display",serif}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{background:white;border-radius:8px;overflow:hidden}
+.offer-img{height:190px;background-size:cover;background-position:center}
+.offer-body{padding:20px}
+.offer-body small{color:#a27a3e;font-weight:700;text-transform:uppercase}
+.offer-body h3{font-size:22px}
+.offer-body p{font-size:13px;color:var(--muted);line-height:1.7}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .why-photo{min-height:420px;border-radius:8px;background:url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1100&q=85") center/cover}
 .why h2{font-size:42px;line-height:1.15}
 .why p{color:var(--muted);line-height:1.8}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px;font-size:13px;font-weight:700}
-.checks span:before{content:"✓";color:#b48743;margin-right:9px}
-.contact{background:#eeeae2}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px;font-size:12px;font-weight:700}
+.benefits span:before{content:"✓ ";color:#b48743}
+.testimonials{background:#f0ede6}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.review{background:white;padding:24px;border-radius:7px}
+.stars{color:#bd914e;letter-spacing:3px}
+.review p{font-size:13px;color:var(--muted);line-height:1.8}
+.review strong{font-size:12px}
+.faq{max-width:820px;margin:auto}
+.faq details{background:white;border:1px solid #e5e8ec;border-radius:5px;padding:17px 19px;margin:10px 0}
+.faq summary{font-weight:700;font-size:13px;cursor:pointer}
+.faq details p{font-size:13px;color:var(--muted);line-height:1.7}
+.contact{background:#eae7df}
 .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px}
 .contact h2{font-size:42px}
-.contact p{color:var(--muted);line-height:1.8}
-.contact-card{background:white;padding:28px;border-radius:7px}
-.contact-row{display:flex;gap:13px;margin:18px 0}
-.contact-row b{display:block;font-size:13px}
-.contact-row small{color:var(--muted)}
-footer{background:#041426;color:#d5dce4;padding:35px 0}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
-.footer-brand{font-weight:700;letter-spacing:2px;color:white}
-@media(max-width:850px){
-nav{display:none;position:absolute;top:82px;left:0;width:100%;padding:22px 5%;background:var(--navy);flex-direction:column}
-.nav.open nav{display:flex}
-.menu{display:block;background:none;color:white;border:0;font-size:26px}
-.fields{grid-template-columns:1fr 1fr}
-.search-btn{grid-column:1/-1}
-.places{grid-template-columns:1fr 1fr}
-.why{grid-template-columns:1fr}
+.contact p{color:var(--muted);line-height:1.8;font-size:14px}
+.contact-card{background:white;padding:28px;border-radius:8px}
+.contact-form{display:grid;gap:11px;margin-top:20px}
+.contact-form textarea{min-height:100px;resize:vertical}
+footer{background:#041323;color:#d6dee7;padding:35px 0}
+.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px}
+.footer-brand{font-weight:700;letter-spacing:2px;color:white;font-size:15px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.legal{font-size:10px;color:#8b98a6;margin-top:20px;line-height:1.6}
+@media(max-width:950px){
+nav{gap:10px;font-size:10px}
+.nav-cta{display:none}
+.services{grid-template-columns:repeat(2,1fr)}
+.fields{grid-template-columns:repeat(2,1fr)}
+.destination-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:560px){
+@media(max-width:700px){
+.menu{display:block}
+nav{display:none;position:absolute;top:82px;left:0;width:100%;padding:22px 5%;background:var(--navy);flex-direction:column;align-items:flex-start;font-size:13px}
+.nav.open nav{display:flex}
 .hero{min-height:650px}
 .booking-wrap{margin-top:-35px}
-.booking{padding:20px}
-.booking-top{align-items:flex-start;flex-direction:column}
-.services{grid-template-columns:1fr}
-.places{grid-template-columns:1fr 1fr}
-.place{height:210px}
-.contact-grid{grid-template-columns:1fr}
+.booking{padding:19px}
+.booking-head{align-items:flex-start;flex-direction:column}
+.why,.contact-grid{grid-template-columns:1fr}
+.why-photo{min-height:300px}
+.offers,.reviews{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
 section{padding:65px 0}
+.services,.offers,.reviews{grid-template-columns:1fr}
+.destination{height:205px}
+.fields{grid-template-columns:1fr 1fr}
+.booking-submit{justify-content:stretch}
+.submit-btn{width:100%}
+.why h2,.contact h2{font-size:35px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="container nav" id="nav">
-<a class="brand" href="#accueil"><span class="brand-mark">E</span> EURO TRAVEL</a>
+<div class="container nav" id="mainNav">
+<a class="brand" href="#home"><span class="brand-mark">E</span> EURO TRAVEL</a>
 <nav>
-<a href="#accueil">Accueil</a>
-<a href="#services">Nos services</a>
-<a href="#destinations">Destinations</a>
-<a href="#apropos">À propos</a>
-<a href="#contact">Contact</a>
+<a href="#home" data-i="home">Accueil</a>
+<a href="#services" data-i="services">Services</a>
+<a href="#destinations" data-i="destinations">Destinations</a>
+<a href="#offers" data-i="offers">Voyages</a>
+<a href="#about" data-i="about">À propos</a>
+<a href="#contact" data-i="contact">Contact</a>
 </nav>
-<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+<div class="nav-actions">
+<select class="lang" id="language" aria-label="Language" onchange="changeLanguage(this.value)">
+<option value="fr">🇫🇷 FR</option>
+<option value="en">🇬🇧 EN</option>
+</select>
+<a class="btn nav-cta" href="#contact" data-i="quote">Demander un devis</a>
+<button class="menu" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+</div>
 </div>
 </header>
 
 <main>
-<section class="hero" id="accueil">
-<div class="container">
-<div class="hero-content">
-<div class="eyebrow">Voyagez l'esprit tranquille</div>
-<h1>Le monde est plus proche que vous ne le pensez.</h1>
-<p>Vos projets de voyage méritent un service simple, humain et attentif. EURO TRAVEL vous accompagne dans la préparation de vos déplacements en Europe.</p>
-<div class="hero-actions">
-<a class="btn" href="#reservation">Préparer mon voyage</a>
-<a class="btn btn-outline" href="#services">Découvrir nos services</a>
+<section class="hero" id="home">
+<div class="container"><div class="hero-content">
+<div class="eyebrow" data-i="eyebrow">L'Europe et le monde à votre portée</div>
+<h1 data-i="heroTitle">Le voyage commence par une belle destination.</h1>
+<p data-i="heroText">Billets d'avion, voyages en train, hôtels et locations de voitures. EURO TRAVEL vous accompagne pour préparer votre prochain départ en toute simplicité.</p>
+<div class="hero-buttons">
+<a class="btn" href="#booking" data-i="plan">Organiser mon voyage</a>
+<a class="btn btn-outline" href="#services" data-i="discover">Découvrir nos services</a>
 </div>
-<div class="trust">
-<span>Conseils personnalisés</span>
-<span>Train & avion</span>
-<span>Service en français</span>
+<div class="hero-points">
+<span data-i="point1">Accompagnement personnalisé</span>
+<span data-i="point2">Voyages en Europe</span>
+<span data-i="point3">Basée à Nice</span>
 </div>
-</div>
-</div>
+</div></div>
 </section>
 
-<div class="container booking-wrap" id="reservation">
+<div class="container booking-wrap" id="booking">
 <div class="booking">
-<div class="booking-top">
-<h2>Où souhaitez-vous partir ?</h2>
+<div class="booking-head">
+<h2 data-i="bookingTitle">Que souhaitez-vous réserver ?</h2>
 <div class="tabs">
-<button class="tab active" onclick="setType('Avion',this)">✈ Avion</button>
-<button class="tab" onclick="setType('Train',this)">🚆 Train</button>
+<button class="tab active" data-type="Flight" onclick="setType('Flight',this)">✈ <span data-i="flight">Vol</span></button>
+<button class="tab" data-type="Train" onclick="setType('Train',this)">🚆 <span data-i="train">Train</span></button>
+<button class="tab" data-type="Hotel" onclick="setType('Hotel',this)">⌂ <span data-i="hotel">Hôtel</span></button>
+<button class="tab" data-type="Car" onclick="setType('Car',this)">🚗 <span data-i="car">Voiture</span></button>
 </div>
 </div>
-<form id="travelForm">
+<form id="bookingForm">
 <div class="fields">
-<div class="field"><label>DÉPART</label><input id="from" placeholder="Ex. Nice" required></div>
-<div class="field"><label>DESTINATION</label><input id="to" placeholder="Ex. Rome" required></div>
-<div class="field"><label>DATE DE DÉPART</label><input id="date" type="date" required></div>
-<div class="field"><label>VOYAGEURS</label>
-<select id="passengers">
-<option>1 voyageur</option><option>2 voyageurs</option><option>3 voyageurs</option><option>4 voyageurs</option><option>5 voyageurs ou plus</option>
-</select></div>
-<button class="search-btn" type="submit">Demander un devis →</button>
+<div class="field"><label id="fromLabel" data-i="departureCity">VILLE DE DÉPART</label><input id="from" placeholder="Ex. Nice" required></div>
+<div class="field"><label id="toLabel" data-i="destination">DESTINATION</label><input id="to" placeholder="Ex. Rome" required></div>
+<div class="field"><label data-i="departureDate">DATE DE DÉPART</label><input id="departure" type="date" required></div>
+<div class="field"><label data-i="returnDate">DATE DE RETOUR</label><input id="return" type="date"></div>
+<div class="field"><label data-i="adults">ADULTES</label><select id="adults"><option>1 adulte</option><option>2 adultes</option><option>3 adultes</option><option>4 adultes</option><option>5 adultes</option><option>6 adultes</option></select></div>
+<div class="field"><label data-i="children">ENFANTS</label><select id="children"><option>0 enfant</option><option>1 enfant</option><option>2 enfants</option><option>3 enfants</option><option>4 enfants</option></select></div>
+<div class="field"><label data-i="class">CLASSE / PRÉFÉRENCE</label><select id="classType"><option data-i="economy">Économique / Standard</option><option data-i="premium">Premium</option><option data-i="business">Affaires</option><option data-i="first">Première classe</option></select></div>
+<div class="field"><label data-i="yourEmail">VOTRE E-MAIL</label><input id="email" type="email" placeholder="vous@exemple.com" required></div>
+<div class="booking-submit"><small data-i="noCommit">Demande sans engagement — confirmation après vérification.</small><button class="submit-btn" type="submit" data-i="sendRequest">Envoyer ma demande →</button></div>
 </div>
 </form>
-<p class="notice">Ce formulaire transmet votre demande. Il ne confirme pas une réservation ni un prix.</p>
+<p class="note" data-i="bookingNote">Ce formulaire envoie une demande par e-mail. Il ne vérifie pas les disponibilités ni les tarifs en temps réel et ne confirme aucune réservation.</p>
 </div>
 </div>
 
-<section id="services">
-<div class="container">
+<section id="services"><div class="container">
 <div class="section-head">
-<div class="eyebrow">Nos services</div>
-<h2>Votre voyage, notre attention</h2>
-<p>Un accompagnement clair pour organiser vos déplacements et trouver la solution qui correspond à votre projet.</p>
+<div class="eyebrow" data-i="ourServices">Nos services</div>
+<h2 data-i="servicesTitle">Tous vos voyages, au même endroit</h2>
+<p data-i="servicesIntro">Des solutions pour vos déplacements personnels, vos vacances et vos voyages professionnels.</p>
 </div>
 <div class="services">
-<article class="service"><div class="service-icon">✈</div><h3>Billets d'avion</h3><p>Préparez vos voyages en France et à l'international. Faites-nous part de votre destination et de vos dates pour recevoir une proposition.</p></article>
-<article class="service"><div class="service-icon">🚆</div><h3>Billets de train</h3><p>Explorez les villes européennes en train. Nous vous aidons à rechercher un itinéraire adapté à votre trajet.</p></article>
-<article class="service"><div class="service-icon">✦</div><h3>Conseil voyage</h3><p>Vous hésitez sur votre itinéraire ? Expliquez-nous votre projet et bénéficiez d'un accompagnement personnalisé.</p></article>
+<article class="service"><div class="service-icon">✈</div><h3 data-i="flightTitle">Billets d'avion</h3><p data-i="flightDesc">Vols en Europe et à l'international, aller simple ou aller-retour, selon votre itinéraire.</p></article>
+<article class="service"><div class="service-icon">🚆</div><h3 data-i="trainTitle">Billets de train</h3><p data-i="trainDesc">Voyages ferroviaires et itinéraires entre les grandes villes européennes.</p></article>
+<article class="service"><div class="service-icon">⌂</div><h3 data-i="hotelTitle">Hôtels & séjours</h3><p data-i="hotelDesc">Hébergements pour un week-end, des vacances ou un déplacement professionnel.</p></article>
+<article class="service"><div class="service-icon">🚗</div><h3 data-i="carTitle">Location de voiture</h3><p data-i="carDesc">Demandez une solution de mobilité adaptée à votre destination et à vos dates.</p></article>
+<article class="service"><div class="service-icon">🌍</div><h3 data-i="tourTitle">Voyages organisés</h3><p data-i="tourDesc">Préparez un séjour et demandez conseil pour construire votre itinéraire.</p></article>
+<article class="service"><div class="service-icon">👨‍👩‍👧</div><h3 data-i="familyTitle">Voyages en famille</h3><p data-i="familyDesc">Des demandes adaptées aux familles, aux enfants et aux groupes.</p></article>
+<article class="service"><div class="service-icon">💼</div><h3 data-i="businessTitle">Voyages professionnels</h3><p data-i="businessDesc">Organisez vos déplacements liés à votre activité.</p></article>
+<article class="service"><div class="service-icon">✦</div><h3 data-i="adviceTitle">Conseil personnalisé</h3><p data-i="adviceDesc">Expliquez-nous votre projet et étudions ensemble les possibilités.</p></article>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="destinations" id="destinations">
-<div class="container">
+<section class="destinations" id="destinations"><div class="container">
 <div class="section-head">
-<div class="eyebrow">L'Europe vous attend</div>
-<h2>Quelques idées d'évasion</h2>
-<p>Un week-end, des vacances ou un déplacement professionnel : choisissez votre prochaine destination.</p>
+<div class="eyebrow" data-i="inspiration">Inspirations voyage</div>
+<h2 data-i="destTitle">Explorez vos prochaines destinations</h2>
+<p data-i="destIntro">Quelques idées pour commencer à imaginer votre prochain départ.</p>
 </div>
-<div class="places">
-<div class="place" style="background-image:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80')"><h3>Italie</h3></div>
-<div class="place" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80')"><h3>France</h3></div>
-<div class="place" style="background-image:url('https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=700&q=80')"><h3>Espagne</h3></div>
-<div class="place" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80')"><h3>Royaume-Uni</h3></div>
+<div class="destination-grid">
+<div class="destination" style="background-image:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=85')"><strong data-i="italy">Italie</strong></div>
+<div class="destination" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=85')"><strong data-i="france">France</strong></div>
+<div class="destination" style="background-image:url('https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=800&q=85')"><strong data-i="spain">Espagne</strong></div>
+<div class="destination" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=85')"><strong data-i="uk">Royaume-Uni</strong></div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section id="apropos">
-<div class="container why">
+<section id="offers"><div class="container">
+<div class="section-head">
+<div class="eyebrow" data-i="ideas">Nos idées de voyage</div>
+<h2 data-i="escape">Des envies d'évasion ?</h2>
+<p data-i="offersIntro">Inspirez-vous de ces idées et contactez-nous pour préparer votre projet. Les tarifs et disponibilités seront confirmés sur demande.</p>
+</div>
+<div class="offers">
+<article class="offer"><div class="offer-img" style="background-image:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85')"></div><div class="offer-body"><small data-i="europeEscape">Escapade européenne</small><h3 data-i="italyWeekend">Un week-end en Italie</h3><p data-i="italyDesc">Découvrez les villes italiennes, leur culture et leur gastronomie.</p></div></article>
+<article class="offer"><div class="offer-img" style="background-image:url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=85')"></div><div class="offer-body"><small>City break</small><h3 data-i="parisTrip">Quelques jours à Paris</h3><p data-i="parisDesc">Préparez un séjour dans la capitale française, en train ou en avion.</p></div></article>
+<article class="offer"><div class="offer-img" style="background-image:url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85')"></div><div class="offer-body"><small data-i="sunRelax">Soleil & détente</small><h3 data-i="medHoliday">Vacances en Méditerranée</h3><p data-i="medDesc">Imaginez vos prochaines vacances au bord de la mer.</p></div></article>
+</div>
+</div></section>
+
+<section id="about"><div class="container why">
 <div class="why-photo"></div>
-<div>
-<div class="eyebrow">EURO TRAVEL</div>
-<h2>Le bon départ pour chaque aventure.</h2>
-<p>Basée à Nice, EURO TRAVEL souhaite rendre l'organisation de vos voyages plus simple. Notre priorité : écouter votre besoin, vous orienter et vous répondre avec clarté.</p>
-<div class="checks">
-<span>Écoute et proximité</span>
-<span>Demandes personnalisées</span>
-<span>Europe et au-delà</span>
-<span>Réponse claire</span>
-</div>
-</div>
-</div>
-</section>
+<div><div class="eyebrow">EURO TRAVEL</div>
+<h2 data-i="aboutTitle">Un accompagnement humain pour aller plus loin.</h2>
+<p data-i="aboutText">Basée à Nice, EURO TRAVEL a pour ambition de faciliter la préparation de vos voyages. Nous souhaitons vous offrir un contact simple, une écoute attentive et des réponses claires pour vos projets de déplacement.</p>
+<div class="benefits">
+<span data-i="benefit1">Écoute et proximité</span><span data-i="benefit2">Demandes personnalisées</span><span data-i="benefit3">Destinations en Europe</span><span data-i="benefit4">Accompagnement clair</span>
+</div></div>
+</div></section>
 
-<section class="contact" id="contact">
-<div class="container contact-grid">
-<div>
-<div class="eyebrow">Parlons de votre projet</div>
-<h2>Votre prochaine destination commence ici.</h2>
-<p>Envoyez-nous votre demande. Indiquez votre ville de départ, votre destination et vos dates : nous vous répondrons dès que possible.</p>
+<section class="testimonials"><div class="container">
+<div class="section-head"><div class="eyebrow" data-i="trust">Votre confiance compte</div><h2 data-i="trustTitle">Un service pensé pour les voyageurs</h2><p data-i="trustIntro">La qualité de l'accompagnement et la clarté des informations sont au cœur de notre approche.</p></div>
+<div class="reviews">
+<article class="review"><div class="stars">★★★★★</div><p data-i="review1">Un accompagnement attentif et des informations claires pour préparer mon prochain voyage.</p><strong data-i="sampleReview">Exemple d'avis client</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p data-i="review2">Une demande simple à envoyer et un contact agréable pour étudier mon itinéraire.</p><strong data-i="sampleReview">Exemple d'avis client</strong></article>
+<article class="review"><div class="stars">★★★★★</div><p data-i="review3">Une approche personnalisée pour organiser un déplacement en Europe.</p><strong data-i="sampleReview">Exemple d'avis client</strong></article>
 </div>
-<div class="contact-card">
-<h3 style="font-size:25px">Contact EURO TRAVEL</h3>
-<div class="contact-row"><div>📍</div><div><b>Localisation</b><small>Nice, France</small></div></div>
-<div class="contact-row"><div>✉</div><div><b>E-mail</b><small>À remplacer par votre adresse professionnelle</small></div></div>
-<div class="contact-row"><div>☎</div><div><b>Téléphone</b><small>À compléter avec votre numéro professionnel</small></div></div>
-<a class="btn" href="mailto:contact@eurotravel.fr?subject=Demande%20de%20renseignements">Envoyer un e-mail</a>
-<p class="notice">Pensez à remplacer l'adresse e-mail avant publication.</p>
+<p class="note" style="text-align:center" data-i="reviewNote">Avis de démonstration à remplacer par de vrais avis clients avant publication.</p>
+</div></section>
+
+<section id="faq"><div class="container">
+<div class="section-head"><div class="eyebrow" data-i="questions">Besoin d'informations ?</div><h2 data-i="faqTitle">Questions fréquentes</h2><p data-i="faqIntro">Quelques réponses pour mieux comprendre notre service.</p></div>
+<div class="faq">
+<details><summary data-i="q1">Comment demander un billet d'avion ou de train ?</summary><p data-i="a1">Utilisez le formulaire en haut de page, choisissez le type de voyage et indiquez votre départ, votre destination et vos dates. Nous pourrons étudier votre demande.</p></details>
+<details><summary data-i="q2">Le formulaire confirme-t-il une réservation ?</summary><p data-i="a2">Non. Il transmet une demande de renseignements. La disponibilité, le prix et les conditions doivent être vérifiés et confirmés avant toute réservation.</p></details>
+<details><summary data-i="q3">Puis-je demander un voyage pour plusieurs personnes ?</summary><p data-i="a3">Oui. Indiquez le nombre d'adultes et d'enfants dans le formulaire. Vous pouvez préciser les besoins particuliers dans votre message.</p></details>
+<details><summary data-i="q4">Proposez-vous des hôtels et des voitures de location ?</summary><p data-i="a4">Vous pouvez nous envoyer une demande pour un hébergement ou une location de voiture avec vos dates et votre destination.</p></details>
 </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="container contact-grid">
+<div><div class="eyebrow" data-i="contactUs">Contactez-nous</div><h2 data-i="contactTitle">Parlons de votre prochain voyage.</h2><p data-i="contactIntro">Vous avez une question ou un projet ? Envoyez-nous votre demande. Nous vous répondrons dès que possible.</p><p><strong>📍 Nice, France</strong></p><p>✉ contact@eurotravel.fr<br><span data-i="phonePlaceholder">Téléphone à compléter</span></p></div>
+<div class="contact-card"><h3 data-i="sendEnquiry">Envoyer une demande</h3>
+<form class="contact-form" id="contactForm">
+<input id="contactName" placeholder="Votre nom" required>
+<input id="contactEmail" type="email" placeholder="Votre adresse e-mail" required>
+<select id="contactSubject">
+<option value="Information">Demande d'information</option><option value="Flight">Billet d'avion</option><option value="Train">Billet de train</option><option value="Hotel">Hôtel / séjour</option><option value="Car">Location de voiture</option><option value="Other">Autre demande</option>
+</select>
+<textarea id="contactMessage" placeholder="Votre message..." required></textarea>
+<button class="btn" type="submit" data-i="sendMessage">Envoyer le message →</button>
+</form>
+<p class="note" data-i="emailNote">Remplacez contact@eurotravel.fr par votre adresse professionnelle dans le code avant la mise en ligne.</p>
 </div>
-</section>
+</div></section>
 </main>
 
-<footer>
-<div class="container footer-row">
-<div><div class="footer-brand">EURO TRAVEL</div><div style="margin-top:8px">Votre voyage commence ici.</div></div>
+<footer><div class="container">
+<div class="footer-row">
+<div><div class="footer-brand">EURO TRAVEL</div><div data-i="tagline">Votre voyage commence ici.</div></div>
+<div class="footer-links"><a href="#services" data-i="services">Services</a><a href="#destinations" data-i="destinations">Destinations</a><a href="#faq">FAQ</a><a href="#contact" data-i="contact">Contact</a></div>
 <div>© <span id="year"></span> EURO TRAVEL · Nice, France</div>
-<div><a href="#contact">Contact</a> · <a href="#accueil">Retour en haut ↑</a></div>
 </div>
-</footer>
+<div class="legal" data-i="legal">Les demandes envoyées via ce site ne constituent pas une réservation. Les prix, disponibilités et conditions doivent être confirmés avant tout achat. Mentions légales et politique de confidentialité à compléter avant ouverture au public.</div>
+</div></footer>
 
 <script>
-let travelType="Avion";
+const agencyEmail="contact@eurotravel.fr";
+let selectedType="Flight";
+let currentLanguage="fr";
+
+const translations={
+en:{
+home:"Home",services:"Services",destinations:"Destinations",offers:"Travel ideas",about:"About us",contact:"Contact",quote:"Request a quote",
+eyebrow:"Europe and the world within reach",heroTitle:"Every great journey begins with a destination.",
+heroText:"Flights, train journeys, hotels and car rentals. EURO TRAVEL helps you plan your next trip with ease.",
+plan:"Plan my trip",discover:"Discover our services",point1:"Personalised assistance",point2:"Travel across Europe",point3:"Based in Nice",
+bookingTitle:"What would you like to book?",flight:"Flight",train:"Train",hotel:"Hotel",car:"Car",
+departureCity:"DEPARTURE CITY",destination:"DESTINATION",departureDate:"DEPARTURE DATE",returnDate:"RETURN DATE",adults:"ADULTS",children:"CHILDREN",class:"CLASS / PREFERENCE",yourEmail:"YOUR EMAIL",
+economy:"Economy / Standard",premium:"Premium",business:"Business",first:"First class",
+noCommit:"No-obligation enquiry — confirmation subject to verification.",sendRequest:"Send my request →",
+bookingNote:"This form sends an enquiry by email. It does not check live availability or prices and does not confirm a booking.",
+ourServices:"Our services",servicesTitle:"All your travel needs, in one place",servicesIntro:"Solutions for personal trips, holidays and business travel.",
+flightTitle:"Flight tickets",flightDesc:"Flights across Europe and worldwide, one-way or return, according to your itinerary.",
+trainTitle:"Train tickets",trainDesc:"Rail journeys and routes between major European cities.",
+hotelTitle:"Hotels & stays",hotelDesc:"Accommodation for a weekend break, a holiday or a business trip.",
+carTitle:"Car rental",carDesc:"Ask for a car rental option suited to your destination and dates.",
+tourTitle:"Organised trips",tourDesc:"Plan a stay and ask for help putting together your itinerary.",
+familyTitle:"Family travel",familyDesc:"Travel enquiries tailored to families, children and groups.",
+businessTitle:"Business travel",businessDesc:"Organise your business trips and work-related journeys.",
+adviceTitle:"Personalised travel advice",adviceDesc:"Tell us about your plans and we will help you explore the options.",
+inspiration:"Travel inspiration",destTitle:"Explore your next destinations",destIntro:"A few ideas to help you imagine your next trip.",
+italy:"Italy",france:"France",spain:"Spain",uk:"United Kingdom",
+ideas:"Travel ideas",escape:"Ready for a getaway?",offersIntro:"Get inspired by these ideas and contact us to plan your trip. Prices and availability will be confirmed on request.",
+europeEscape:"European escape",italyWeekend:"A weekend in Italy",italyDesc:"Discover Italian cities, their culture and cuisine.",
+parisTrip:"A few days in Paris",parisDesc:"Plan a stay in the French capital by train or plane.",
+sunRelax:"Sunshine & relaxation",medHoliday:"A Mediterranean holiday",medDesc:"Imagine your next seaside holiday.",
+aboutTitle:"Personal support to take you further.",aboutText:"Based in Nice, EURO TRAVEL aims to make planning your trips easier. We offer friendly contact, attentive support and clear answers for your travel plans.",
+benefit1:"A personal approach",benefit2:"Tailored enquiries",benefit3:"European destinations",benefit4:"Clear guidance",
+trust:"Your trust matters",trustTitle:"A service designed for travellers",trustIntro:"Quality support and clear information are at the heart of our approach.",
+review1:"Attentive support and clear information to help me plan my next trip.",review2:"An easy enquiry process and friendly contact to discuss my itinerary.",review3:"A personalised approach to planning a trip in Europe.",
+sampleReview:"Sample customer review",reviewNote:"Sample reviews — replace these with genuine customer reviews before publishing.",
+questions:"Need more information?",faqTitle:"Frequently asked questions",faqIntro:"A few answers to help you understand our service.",
+q1:"How can I request a flight or train ticket?",a1:"Use the form at the top of the page, choose your travel type and enter your departure point, destination and dates. We can then review your enquiry.",
+q2:"Does the form confirm a booking?",a2:"No. It sends an enquiry only. Availability, price and terms must be checked and confirmed before any booking.",
+q3:"Can I enquire about travel for several people?",a3:"Yes. Enter the number of adults and children in the form. You can add any special requirements in your message.",
+q4:"Can I enquire about hotels and car rentals?",a4:"You can send us an enquiry for accommodation or a rental car, including your dates and destination.",
+contactUs:"Get in touch",contactTitle:"Let's talk about your next trip.",contactIntro:"Have a question or a travel plan? Send us your enquiry and we will get back to you as soon as possible.",
+phonePlaceholder:"Phone number to be added",sendEnquiry:"Send an enquiry",sendMessage:"Send message →",emailNote:"Replace contact@eurotravel.fr with your business email address in the code before publishing.",
+tagline:"Your journey starts here.",legal:"Enquiries submitted through this website are not bookings. Prices, availability and terms must be confirmed before purchase. Legal notice and privacy policy must be completed before the website is opened to the public.",
+"Demande d'information":"General enquiry","Billet d'avion":"Flight ticket","Billet de train":"Train ticket","Hôtel / séjour":"Hotel / stay","Location de voiture":"Car rental","Autre demande":"Other enquiry"
+},
+fr:{
+home:"Accueil",services:"Services",destinations:"Destinations",offers:"Voyages",about:"À propos",contact:"Contact",quote:"Demander un devis",
+eyebrow:"L'Europe et le monde à votre portée",heroTitle:"Le voyage commence par une belle destination.",
+heroText:"Billets d'avion, voyages en train, hôtels et locations de voitures. EURO TRAVEL vous accompagne pour préparer votre prochain départ en toute simplicité.",
+plan:"Organiser mon voyage",discover:"Découvrir nos services",point1:"Accompagnement personnalisé",point2:"Voyages en Europe",point3:"Basée à Nice",
+bookingTitle:"Que souhaitez-vous réserver ?",flight:"Vol",train:"Train",hotel:"Hôtel",car:"Voiture",
+departureCity:"VILLE DE DÉPART",destination:"DESTINATION",departureDate:"DATE DE DÉPART",returnDate:"DATE DE RETOUR",adults:"ADULTES",children:"ENFANTS",class:"CLASSE / PRÉFÉRENCE",yourEmail:"VOTRE E-MAIL",
+economy:"Économique / Standard",premium:"Premium",business:"Affaires",first:"Première classe",
+noCommit:"Demande sans engagement — confirmation après vérification.",sendRequest:"Envoyer ma demande →",
+bookingNote:"Ce formulaire envoie une demande par e-mail. Il ne vérifie pas les disponibilités ni les tarifs en temps réel et ne confirme aucune réservation.",
+ourServices:"Nos services",servicesTitle:"Tous vos voyages, au même endroit",servicesIntro:"Des solutions pour vos déplacements personnels, vos vacances et vos voyages professionnels.",
+flightTitle:"Billets d'avion",flightDesc:"Vols en Europe et à l'international, aller simple ou aller-retour, selon votre itinéraire.",
+trainTitle:"Billets de train",trainDesc:"Voyages ferroviaires et itinéraires entre les grandes villes européennes.",
+hotelTitle:"Hôtels & séjours",hotelDesc:"Hébergements pour un week-end, des vacances ou un déplacement professionnel.",
+carTitle:"Location de voiture",carDesc:"Demandez une solution de mobilité adaptée à votre destination et à vos dates.",
+tourTitle:"Voyages organisés",tourDesc:"Préparez un séjour et demandez conseil pour construire votre itinéraire.",
+familyTitle:"Voyages en famille",familyDesc:"Des demandes adaptées aux familles, aux enfants et aux groupes.",
+businessTitle:"Voyages professionnels",businessDesc:"Organisez vos déplacements liés à votre activité.",
+adviceTitle:"Conseil personnalisé",adviceDesc:"Expliquez-nous votre projet et étudions ensemble les possibilités.",
+inspiration:"Inspirations voyage",destTitle:"Explorez vos prochaines destinations",destIntro:"Quelques idées pour commencer à imaginer votre prochain départ.",
+italy:"Italie",france:"France",spain:"Espagne",uk:"Royaume-Uni",
+ideas:"Nos idées de voyage",escape:"Des envies d'évasion ?",offersIntro:"Inspirez-vous de ces idées et contactez-nous pour préparer votre projet. Les tarifs et disponibilités seront confirmés sur demande.",
+europeEscape:"Escapade européenne",italyWeekend:"Un week-end en Italie",italyDesc:"Découvrez les villes italiennes, leur culture et leur gastronomie.",
+parisTrip:"Quelques jours à Paris",parisDesc:"Préparez un séjour dans la capitale française, en train ou en avion.",
+sunRelax:"Soleil & détente",medHoliday:"Vacances en Méditerranée",medDesc:"Imaginez vos prochaines vacances au bord de la mer.",
+aboutTitle:"Un accompagnement humain pour aller plus loin.",aboutText:"Basée à Nice, EURO TRAVEL a pour ambition de faciliter la préparation de vos voyages. Nous souhaitons vous offrir un contact simple, une écoute attentive et des réponses claires pour vos projets de déplacement.",
+benefit1:"Écoute et proximité",benefit2:"Demandes personnalisées",benefit3:"Destinations en Europe",benefit4:"Accompagnement clair",
+trust:"Votre confiance compte",trustTitle:"Un service pensé pour les voyageurs",trustIntro:"La qualité de l'accompagnement et la clarté des informations sont au cœur de notre approche.",
+review1:"Un accompagnement attentif et des informations claires pour préparer mon prochain voyage.",review2:"Une demande simple à envoyer et un contact agréable pour étudier mon itinéraire.",review3:"Une approche personnalisée pour organiser un déplacement en Europe.",
+sampleReview:"Exemple d'avis client",reviewNote:"Avis de démonstration à remplacer par de vrais avis clients avant publication.",
+questions:"Besoin d'informations ?",faqTitle:"Questions fréquentes",faqIntro:"Quelques réponses pour mieux comprendre notre service.",
+q1:"Comment demander un billet d'avion ou de train ?",a1:"Utilisez le formulaire en haut de page, choisissez le type de voyage et indiquez votre départ, votre destination et vos dates. Nous pourrons étudier votre demande.",
+q2:"Le formulaire confirme-t-il une réservation ?",a2:"Non. Il transmet une demande de renseignements. La disponibilité, le prix et les conditions doivent être vérifiés et confirmés avant toute réservation.",
+q3:"Puis-je demander un voyage pour plusieurs personnes ?",a3:"Oui. Indiquez le nombre d'adultes et d'enfants dans le formulaire. Vous pouvez préciser les besoins particuliers dans votre message.",
+q4:"Proposez-vous des hôtels et des voitures de location ?",a4:"Vous pouvez nous envoyer une demande pour un hébergement ou une location de voiture avec vos dates et votre destination.",
+contactUs:"Contactez-nous",contactTitle:"Parlons de votre prochain voyage.",contactIntro:"Vous avez une question ou un projet ? Envoyez-nous votre demande. Nous vous répondrons dès que possible.",
+phonePlaceholder:"Téléphone à compléter",sendEnquiry:"Envoyer une demande",sendMessage:"Envoyer le message →",emailNote:"Remplacez contact@eurotravel.fr par votre adresse professionnelle dans le code avant la mise en ligne.",
+tagline:"Votre voyage commence ici.",legal:"Les demandes envoyées via ce site ne constituent pas une réservation. Les prix, disponibilités et conditions doivent être confirmés avant tout achat. Mentions légales et politique de confidentialité à compléter avant ouverture au public.",
+"Demande d'information":"Demande d'information","Billet d'avion":"Billet d'avion","Billet de train":"Billet de train","Hôtel / séjour":"Hôtel / séjour","Location de voiture":"Location de voiture","Autre demande":"Autre demande"
+}
+};
+
+function changeLanguage(lang){
+currentLanguage=lang;
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-i]").forEach(el=>{
+const key=el.getAttribute("data-i");
+if(translations[lang][key])el.textContent=translations[lang][key];
+});
+document.title=lang==="en"?"EURO TRAVEL | Your journey starts here":"EURO TRAVEL | Votre voyage commence ici";
+document.getElementById("from").placeholder=lang==="en"?"e.g. Nice":"Ex. Nice";
+document.getElementById("to").placeholder=lang==="en"?"e.g. Rome":"Ex. Rome";
+document.getElementById("email").placeholder=lang==="en"?"you@example.com":"vous@exemple.com";
+document.getElementById("contactName").placeholder=lang==="en"?"Your name":"Votre nom";
+document.getElementById("contactEmail").placeholder=lang==="en"?"Your email address":"Votre adresse e-mail";
+document.getElementById("contactMessage").placeholder=lang==="en"?"Your message...":"Votre message...";
+document.querySelectorAll("#adults option").forEach((o,i)=>o.textContent=lang==="en"?["1 adult","2 adults","3 adults","4 adults","5 adults","6 adults"][i]:["1 adulte","2 adultes","3 adultes","4 adultes","5 adultes","6 adultes"][i]);
+document.querySelectorAll("#children option").forEach((o,i)=>o.textContent=lang==="en"?["0 children","1 child","2 children","3 children","4 children"][i]:["0 enfant","1 enfant","2 enfants","3 enfants","4 enfants"][i]);
+document.querySelectorAll("#classType option").forEach((o,i)=>o.textContent=lang==="en"?["Economy / Standard","Premium","Business","First class"][i]:["Économique / Standard","Premium","Affaires","Première classe"][i]);
+document.querySelectorAll("#contactSubject option").forEach(o=>o.textContent=translations[lang][o.value]||o.textContent);
+updateLabels();
+}
 function setType(type,button){
-travelType=type;
+selectedType=type;
 document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
 button.classList.add("active");
+updateLabels();
+}
+function updateLabels(){
+const en=currentLanguage==="en";
+const hotel=selectedType==="Hotel",car=selectedType==="Car";
+document.getElementById("fromLabel").textContent=hotel?(en?"CITY / AREA":"VILLE / ZONE"):car?(en?"PICK-UP LOCATION":"LIEU DE PRISE EN CHARGE"):(en?"DEPARTURE CITY":"VILLE DE DÉPART");
+document.getElementById("toLabel").textContent=hotel?(en?"DESTINATION / HOTEL":"DESTINATION / HÔTEL"):car?(en?"DROP-OFF LOCATION":"LIEU DE RESTITUTION"):(en?"DESTINATION":"DESTINATION");
 }
 document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("travelForm").addEventListener("submit",function(e){
+document.getElementById("bookingForm").addEventListener("submit",function(e){
 e.preventDefault();
-const from=document.getElementById("from").value.trim();
-const to=document.getElementById("to").value.trim();
-const date=document.getElementById("date").value;
-const people=document.getElementById("passengers").value;
-const subject=encodeURIComponent("Demande de voyage - "+travelType+" : "+from+" vers "+to);
-const body=encodeURIComponent("Bonjour EURO TRAVEL,\n\nJe souhaite recevoir des informations pour un voyage.\nType : "+travelType+"\nDépart : "+from+"\nDestination : "+to+"\nDate : "+date+"\nVoyageurs : "+people+"\n\nMerci de me recontacter.");
-window.location.href="mailto:contact@eurotravel.fr?subject="+subject+"&body="+body;
+const v=id=>document.getElementById(id).value.trim();
+const subject=encodeURIComponent("EURO TRAVEL - "+selectedType+" - "+v("from")+" to "+v("to"));
+const body=encodeURIComponent("Travel request / Demande de voyage\nType: "+selectedType+"\nFrom: "+v("from")+"\nTo: "+v("to")+"\nDeparture: "+v("departure")+"\nReturn: "+v("return")+"\nAdults: "+v("adults")+"\nChildren: "+v("children")+"\nClass: "+v("classType")+"\nEmail: "+v("email"));
+window.location.href="mailto:"+agencyEmail+"?subject="+subject+"&body="+body;
+});
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const subject=encodeURIComponent("EURO TRAVEL - "+v("contactSubject"));
+const body=encodeURIComponent("Name: "+v("contactName")+"\nEmail: "+v("contactEmail")+"\nSubject: "+v("contactSubject")+"\n\n"+v("contactMessage"));
+window.location.href="mailto:"+agencyEmail+"?subject="+subject+"&body="+body;
 });
 </script>
-
 </body>
 </html>
-o
