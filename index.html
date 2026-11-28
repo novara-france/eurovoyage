@@ -1231,14 +1231,23 @@ function searchTravel(type) {
   let url;
 
   if (type === "flight") {
-
-    url = "https://www.google.com/travel/flights?q=" + query;
-
-  } else {
-    url = "https://www.thetrainline.com/trains/" +
+  url = "https://www.google.com/travel/flights?q=" + query;
+} else {
+  url = "https://www.thetrainline.com/trains/" +
     encodeURIComponent(departure) +
     "-to-" +
     encodeURIComponent(arrival);
+}
+
+window.open(url, "_blank", "noopener,noreferrer");
+}
+
+     
+
+  
+    
+  
+
 
     
     
@@ -1252,14 +1261,14 @@ function searchTravel(type) {
         
       
         
-}
+
     
 
-  }
+  
 
-  window.open(url, "_blank", "noopener,noreferrer");
 
-}
+
+
 
 /* CONTACT FORM */
 
