@@ -1,1 +1,361 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EUROVOYAGE - Votre projet de voyage en Europe. Découvrez nos services de transport aérien et ferroviaire.">
+  <title>EUROVOYAGE | Voyagez en Europe</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #1769aa;
+      --gold: #d5a94f;
+      --light: #f4f7fb;
+      --text: #243247;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: white;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .language {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: white;
+      border-radius: 20px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 490px;
+      padding: 90px 7%;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(10,28,52,.92), rgba(10,28,52,.45)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content { max-width: 650px; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 28px;
+      color: #edf2f8;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    section { padding: 75px 7%; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid #e6ebf2;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 8px 25px rgba(16,35,63,.06);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content { padding: 24px; }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p { font-size: 15px; }
+
+    .notice {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .notice h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .notice p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      max-width: 600px;
+      margin: 0 auto 22px;
+      color: #e2eaf4;
+    }
+
+    .contact a {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    footer {
+      background: #0a192d;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      header { justify-content: center; text-align: center; }
+      nav { justify-content: center; gap: 13px; }
+      .hero { min-height: 430px; padding: 65px 7%; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 55px 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EURO<span>VOYAGE</span></div>
+
+  <nav>
+    <a href="#home" data-fr="Accueil" data-en="Home">Accueil</a>
+    <a href="#services" data-fr="Nos services" data-en="Services">Nos services</a>
+    <a href="#destinations" data-fr="Destinations" data-en="Destinations">Destinations</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    <button class="language" onclick="toggleLanguage()">EN / FR</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow" data-fr="VOTRE VOYAGE COMMENCE ICI" data-en="YOUR JOURNEY STARTS HERE">
+        VOTRE VOYAGE COMMENCE ICI
+      </div>
+
+      <h1 data-fr="Explorez l'Europe autrement."
+          data-en="Discover Europe your way.">
+        Explorez l'Europe autrement.
+      </h1>
+
+      <p data-fr="EUROVOYAGE prépare une nouvelle expérience pour découvrir les destinations européennes en avion et en train."
+         data-en="EUROVOYAGE is preparing a new experience to discover European destinations by plane and train.">
+        EUROVOYAGE prépare une nouvelle expérience pour découvrir les destinations européennes en avion et en train.
+      </p>
+
+      <a href="#services" class="button"
+         data-fr="Découvrir nos services"
+         data-en="Discover our services">
+        Découvrir nos services
+      </a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-heading">
+      <h2 data-fr="Nos services" data-en="Our services">Nos services</h2>
+      <p data-fr="Une nouvelle façon de préparer vos déplacements en Europe."
+         data-en="A new way to plan your journeys across Europe.">
+        Une nouvelle façon de préparer vos déplacements en Europe.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Avion dans le ciel">
+        <div class="card-content">
+          <h3 data-fr="Voyages en avion" data-en="Air travel">Voyages en avion</h3>
+          <p data-fr="Préparez vos prochains voyages et découvrez les possibilités de transport aérien en Europe."
+             data-en="Plan your next trip and explore air travel options across Europe.">
+            Préparez vos prochains voyages et découvrez les possibilités de transport aérien en Europe.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80" alt="Train sur une voie ferrée">
+        <div class="card-content">
+          <h3 data-fr="Voyages en train" data-en="Train travel">Voyages en train</h3>
+          <p data-fr="Découvrez les trajets ferroviaires et les destinations accessibles en train."
+             data-en="Discover railway journeys and destinations accessible by train.">
+            Découvrez les trajets ferroviaires et les destinations accessibles en train.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Ville européenne">
+        <div class="card-content">
+          <h3 data-fr="Destinations européennes" data-en="European destinations">
+            Destinations européennes
+          </h3>
+          <p data-fr="Inspirez-vous et trouvez votre prochaine destination parmi les belles villes d'Europe."
+             data-en="Get inspired and find your next destination among Europe's beautiful cities.">
+            Inspirez-vous et trouvez votre prochaine destination parmi les belles villes d'Europe.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" id="destinations">
+    <h2 data-fr="L'Europe vous attend" data-en="Europe is waiting for you">
+      L'Europe vous attend
+    </h2>
+    <p data-fr="De Paris à Rome, de Nice à Londres, préparez vos prochaines découvertes avec EUROVOYAGE."
+       data-en="From Paris to Rome, from Nice to London, plan your next discoveries with EUROVOYAGE.">
+      De Paris à Rome, de Nice à Londres, préparez vos prochaines découvertes avec EUROVOYAGE.
+    </p>
+    <a href="#contact" class="button"
+       data-fr="Nous contacter"
+       data-en="Contact us">Nous contacter</a>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 data-fr="Contactez EUROVOYAGE" data-en="Contact EUROVOYAGE">
+      Contactez EUROVOYAGE
+    </h2>
+
+    <p data-fr="Vous souhaitez obtenir des informations sur notre lancement ou nos futurs services ? Écrivez-nous."
+       data-en="Would you like information about our launch or upcoming services? Get in touch.">
+      Vous souhaitez obtenir des informations sur notre lancement ou nos futurs services ? Écrivez-nous.
+    </p>
+
+    <p>
+      <span data-fr="E-mail :" data-en="Email:">E-mail :</span>
+      <a href="mailto:CONTACT@VOTRE-EMAIL.FR">CONTACT@VOTRE-EMAIL.FR</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> EUROVOYAGE — 
+  <span data-fr="Tous droits réservés." data-en="All rights reserved.">
+    Tous droits réservés.
+  </span>
+  <br>
+  <span data-fr="Site de présentation – réservations et ventes en préparation."
+        data-en="Presentation website – bookings and sales are being prepared.">
+    Site de présentation – réservations et ventes en préparation.
+  </span>
+</footer>
+
+<script>
+  let currentLanguage = "fr";
+
+  function toggleLanguage() {
+    currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+      element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
