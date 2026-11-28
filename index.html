@@ -4,1332 +4,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081b38">
-
-<title>EUROVOYAGE | EURO TRAVEL</title>
-
-<meta name="description" content="EUROVOYAGE - Recherchez et comparez vos voyages en Europe et dans le monde. Vols et trains.">
-
+<meta name="theme-color" content="#092b50">
+<title>EUROVOYAGE | Votre voyage commence ici</title>
+<meta name="description" content="EUROVOYAGE, votre agence de voyages. Recherchez vos vols, trains et hôtels en Europe.">
 <style>
 :root {
-  --navy: #081b38;
-  --blue: #174477;
-  --gold: #f5b940;
-  --background: #f3f6fb;
-  --white: #ffffff;
-  --text: #152944;
-  --muted: #687991;
-  --border: #dce4ef;
+  --navy:#092b50;
+  --blue:#1266a8;
+  --gold:#e9ad43;
+  --light:#f3f6fa;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#263447;background:var(--light)}
+header{background:var(--navy);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#092b50,#1266a8);color:white;text-align:center;padding:75px 20px}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{font-size:18px;line-height:1.6}
+.hero .gold{color:var(--gold)}
+.container{width:92%;max-width:1100px;margin:35px auto}
+.booking{background:white;padding:25px;border-radius:16px;box-shadow:0 8px 30px #00000012;margin-top:-65px;position:relative}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:0;padding:14px 22px;border-radius:9px;background:#e9eef4;color:var(--navy);font-size:16px;font-weight:bold;cursor:pointer}
+.tabs button.active{background:var(--navy);color:white}
+.form{display:none}
+.form.active{display:block}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+label{font-size:13px;font-weight:bold;display:block;margin-bottom:7px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #d5dce5;border-radius:8px;font-size:15px;background:white}
+.primary{background:var(--gold);color:#102b48;border:0;padding:15px 25px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:18px;width:100%}
+.section-title{text-align:center;color:var(--navy);font-size:29px;margin-bottom:12px}
+.subtitle{text-align:center;color:#657386;margin-bottom:30px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.service{background:white;padding:25px;border-radius:14px;text-align:center;box-shadow:0 5px 20px #00000009}
+.service .emoji{font-size:38px}
+.service h3{color:var(--navy)}
+.service p{color:#647184;line-height:1.6}
+.about{background:white;padding:35px;border-radius:14px;line-height:1.8}
+.contact{background:var(--navy);color:white;padding:40px 25px;border-radius:14px;text-align:center}
+.contact a{color:var(--gold)}
+footer{background:#061d36;color:white;text-align:center;padding:25px;margin-top:45px;font-size:13px}
+@media(max-width:600px){
+ .hero h1{font-size:31px}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .booking{padding:18px}
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--text);
-  line-height: 1.6;
-}
-
-a {
-  text-decoration: none;
-}
-
-button, input, textarea {
-  font: inherit;
-}
-
-/* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: var(--navy);
-  color: white;
-  box-shadow: 0 3px 15px rgba(0,0,0,.15);
-}
-
-.header-inner {
-  max-width: 1200px;
-  margin: auto;
-  padding: 12px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.logo {
-  color: white;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.logo span, .footer-logo span {
-  color: var(--gold);
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 17px;
-}
-
-nav a {
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.languages {
-  display: flex;
-  gap: 7px;
-  flex-shrink: 0;
-}
-
-.languages button {
-  background: transparent;
-  color: white;
-  border: 1px solid #8190a8;
-  border-radius: 8px;
-  padding: 8px 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.languages button.active {
-  background: var(--gold);
-  color: var(--navy);
-  border-color: var(--gold);
-}
-
-/* HERO */
-
-.hero {
-  background: linear-gradient(135deg, #102a50, #1c527f);
-  color: white;
-  text-align: center;
-  padding: 100px 20px;
-}
-
-.hero-content {
-  max-width: 850px;
-  margin: auto;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 58px);
-  line-height: 1.2;
-  margin-bottom: 25px;
-}
-
-.hero p {
-  font-size: 20px;
-  color: #e1eaf5;
-  margin-bottom: 32px;
-}
-
-.gold-button {
-  display: inline-block;
-  padding: 16px 30px;
-  border-radius: 10px;
-  background: var(--gold);
-  color: var(--navy);
-  font-size: 18px;
-  font-weight: bold;
-  transition: .2s;
-}
-
-.gold-button:hover {
-  background: white;
-  transform: translateY(-2px);
-}
-
-/* GENERAL SECTIONS */
-
-section {
-  padding: 70px 20px;
-  scroll-margin-top: 95px;
-}
-
-.container {
-  max-width: 1150px;
-  margin: auto;
-}
-
-.section-title {
-  text-align: center;
-  color: var(--navy);
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-
-.section-description {
-  text-align: center;
-  color: var(--muted);
-  font-size: 18px;
-  margin-bottom: 40px;
-}
-
-/* WELCOME */
-
-.welcome-card {
-  background: white;
-  padding: 55px 30px;
-  border-radius: 24px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,.04);
-}
-
-.welcome-card h2 {
-  font-size: 36px;
-  color: var(--navy);
-  margin-bottom: 18px;
-}
-
-.welcome-card p {
-  max-width: 780px;
-  margin: auto;
-  color: var(--muted);
-  font-size: 19px;
-}
-
-/* SERVICES */
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.service-card {
-  background: white;
-  border-radius: 20px;
-  padding: 35px 22px;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,.04);
-  transition: .2s;
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-}
-
-.service-icon {
-  font-size: 48px;
-  margin-bottom: 15px;
-}
-
-.service-card h3 {
-  color: var(--blue);
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.service-card p {
-  color: var(--muted);
-}
-
-/* DESTINATIONS */
-
-.destinations {
-  background: white;
-}
-
-.destination-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.destination {
-  display: block;
-  text-align: center;
-  padding: 28px 12px;
-  border-radius: 17px;
-  background: var(--background);
-  color: var(--navy);
-  font-size: 19px;
-  font-weight: bold;
-  transition: .2s;
-}
-
-.destination:hover {
-  background: var(--gold);
-  transform: translateY(-3px);
-}
-
-.destination span {
-  display: block;
-  font-size: 36px;
-  margin-bottom: 10px;
-}
-
-/* SEARCH */
-
-.search-card {
-  max-width: 850px;
-  margin: auto;
-  padding: 40px;
-  background: white;
-  border-radius: 23px;
-  box-shadow: 0 10px 35px rgba(0,0,0,.06);
-}
-
-.search-card h2 {
-  color: var(--navy);
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.search-card > p {
-  color: var(--muted);
-  margin-bottom: 28px;
-}
-
-.form-group {
-  margin-bottom: 22px;
-}
-
-.form-group label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 9px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: white;
-  color: var(--text);
-  font-size: 17px;
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(23,68,119,.1);
-}
-
-.search-button {
-  display: block;
-  width: 100%;
-  border: none;
-  border-radius: 11px;
-  padding: 18px;
-  margin-top: 16px;
-  background: var(--blue);
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.search-button:hover {
-  background: var(--navy);
-}
-
-.train-button {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-.train-button:hover {
-  background: #e4a82f;
-}
-
-.search-note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 24px;
-}
-
-/* CONTACT */
-
-.contact-section {
-  background: #e9eef6;
-}
-
-.contact-card {
-  max-width: 750px;
-  margin: auto;
-  background: white;
-  border-radius: 22px;
-  padding: 40px;
-}
-
-.contact-card h2 {
-  font-size: 32px;
-  color: var(--navy);
-  margin-bottom: 12px;
-}
-
-.contact-card > p {
-  color: var(--muted);
-  margin-bottom: 25px;
-}
-
-.contact-card textarea {
-  min-height: 145px;
-  resize: vertical;
-}
-
-.contact-button {
-  width: 100%;
-  padding: 17px;
-  border: none;
-  border-radius: 10px;
-  background: var(--blue);
-  color: white;
-  font-weight: bold;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.contact-button:hover {
-  background: var(--navy);
-}
-
-.contact-status {
-  margin-top: 16px;
-  font-weight: bold;
-  text-align: center;
-}
-
-.contact-status.success {
-  color: #187343;
-}
-
-.contact-status.error {
-  color: #b42318;
-}
-
-/* FOOTER */
-
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 45px 20px;
-}
-
-.footer-logo {
-  font-size: 34px;
-  font-weight: 900;
-  margin-bottom: 10px;
-}
-
-footer p {
-  color: #d4dfed;
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-/* MOBILE */
-
-@media(max-width: 850px) {
-  .header-inner {
-    justify-content: center;
-  }
-
-  nav {
-    width: 100%;
-    gap: 10px 16px;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .destination-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 500px) {
-  .header-inner {
-    padding: 9px 8px;
-    gap: 9px;
-  }
-
-  .logo {
-    font-size: 23px;
-  }
-
-  nav {
-    gap: 7px 13px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .languages button {
-    padding: 6px 11px;
-  }
-
-  .hero {
-    padding: 65px 17px;
-  }
-
-  .hero p {
-    font-size: 17px;
-  }
-
-  section {
-    padding: 48px 14px;
-  }
-
-  .section-title {
-    font-size: 29px;
-  }
-
-  .welcome-card,
-  .search-card,
-  .contact-card {
-    padding: 25px 18px;
-  }
-
-  .welcome-card h2 {
-    font-size: 29px;
-  }
-
-  .search-card h2 {
-    font-size: 26px;
-  }
-
-  .destination-grid {
-    gap: 12px;
-  }
-
-  .destination {
-    padding: 20px 8px;
-    font-size: 16px;
-  }
-}/* CORRECTIONS AFFICHAGE MOBILE */
-@media (max-width: 768px) {
-  header {
-    height: auto;
-    min-height: 0;
-  }
-
-  header .container,
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  nav {
-    width: 100%;
-    flex-direction: row;
-    align-items: center;
-  }
-
-  nav a {
-    font-size: 14px;
-    padding: 6px;
-  }
-
-  .logo {
-    text-align: center;
-    font-size: 25px;
-  }
-
-  button,
-  input,
-  select {
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  input[type="date"] {
-    width: 100%;
-    min-width: 0;
-  }
-
-  form {
-    width: 100%;
-    min-width: 0;
-  }
-}
-/* EUROVOYAGE - MOBILE HEADER FIX */
-@media (max-width: 600px) {
-  header .header-inner {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 12px;
-  }
-
-  header .logo {
-    font-size: 23px;
-    white-space: nowrap;
-  }
-
-  header nav {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 14px;
-  }
-
-  header nav a {
-    font-size: 14px;
-  }
-
-  header .languages {
-    justify-content: center;
-  }
-}
-
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="header-inner">
-
-    <a href="#home" class="logo">
-      EURO <span>TRAVEL</span>
-    </a>
-
-    <nav aria-label="Main navigation">
-      <a href="#home" data-i18n="navHome">Accueil</a>
-      <a href="#services" data-i18n="navServices">Services</a>
-      <a href="#destinations" data-i18n="navDestinations">Destinations</a>
-      <a href="#tickets" data-i18n="navTickets">Billets</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
-    </nav>
-
-    <div class="languages">
-      <button id="frBtn" class="active"
-        type="button" onclick="changeLanguage('fr')"
-        aria-label="Français">FR</button>
-
-      <button id="enBtn"
-        type="button" onclick="changeLanguage('en')"
-        aria-label="English">EN</button>
-    </div>
-
-  </div>
+ <div class="logo">EURO<span>VOYAGE</span></div>
+ <nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#reservation">Réservations</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+ </nav>
 </header>
 
-<!-- HERO -->
-
-<section class="hero" id="home">
-  <div class="hero-content">
-
-    <h1 data-i18n="heroTitle">
-      Voyagez facilement avec EUROVOYAGE
-    </h1>
-
-    <p data-i18n="heroText">
-      Découvrez les possibilités de voyage en Europe et dans le monde.
-      Recherchez facilement vos billets d'avion et de train.
-    </p>
-
-    <a href="#tickets" class="gold-button"
-       data-i18n="heroButton">
-      Rechercher un billet
-    </a>
-
-  </div>
+<section class="hero" id="accueil">
+ <h1>Votre voyage commence <span class="gold">ici</span></h1>
+ <p>Découvrez l'Europe autrement.<br>
+ Vols, trains et hôtels : préparez votre prochain voyage avec EUROVOYAGE.</p>
 </section>
 
-<!-- WELCOME -->
+<main class="container">
+<section class="booking" id="reservation">
+ <h2 class="section-title">Où souhaitez-vous partir ?</h2>
+ <div class="tabs">
+  <button class="active" onclick="showTab('flight',this)">✈️ Vols</button>
+  <button onclick="showTab('train',this)">🚆 Trains</button>
+ </div>
 
-<section>
-  <div class="container">
-
-    <div class="welcome-card">
-
-      <h2 data-i18n="welcomeTitle">
-        Bienvenue chez EUROVOYAGE
-      </h2>
-
-      <p data-i18n="welcomeText">
-        Votre espace de recherche de voyages.
-        Comparez les options de transport et trouvez
-        le trajet qui vous convient.
-      </p>
-
-    </div>
-
+ <form class="form active" id="flight" onsubmit="searchTravel(event,'flight')">
+  <div class="fields">
+   <div><label>Ville de départ</label><input id="f-from" placeholder="Ex : Nice" required></div>
+   <div><label>Destination</label><input id="f-to" placeholder="Ex : Paris" required></div>
+   <div><label>Date de départ</label><input id="f-date" type="date" required></div>
+   <div><label>Voyageurs</label><select id="f-passengers">
+    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+   </select></div>
   </div>
+  <button class="primary" type="submit">Rechercher un vol ✈️</button>
+ </form>
+
+ <form class="form" id="train" onsubmit="searchTravel(event,'train')">
+  <div class="fields">
+   <div><label>Gare de départ</label><input id="t-from" placeholder="Ex : Nice" required></div>
+   <div><label>Gare d'arrivée</label><input id="t-to" placeholder="Ex : Paris" required></div>
+   <div><label>Date du voyage</label><input id="t-date" type="date" required></div>
+   <div><label>Voyageurs</label><select id="t-passengers">
+    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+   </select></div>
+  </div>
+  <button class="primary" type="submit">Rechercher un train 🚆</button>
+ </form>
 </section>
 
-<!-- SERVICES -->
-
-<section id="services">
-  <div class="container">
-
-    <h2 class="section-title" data-i18n="servicesTitle">
-      Nos services
-    </h2>
-
-    <p class="section-description" data-i18n="servicesSubtitle">
-      Préparez votre prochain voyage en quelques étapes.
-    </p>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <div class="service-icon">✈️</div>
-        <h3 data-i18n="airTitle">Voyages en avion</h3>
-        <p data-i18n="airText">
-          Recherchez des vols vers vos destinations préférées.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">🚆</div>
-        <h3 data-i18n="trainTitle">Voyages en train</h3>
-        <p data-i18n="trainText">
-          Découvrez les possibilités de voyages en train en Europe.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">🌍</div>
-        <h3 data-i18n="worldTitle">Destinations internationales</h3>
-        <p data-i18n="worldText">
-          Explorez les villes et destinations pour vos prochaines vacances.
-        </p>
-      </div>
-
-    </div>
+<section id="services" style="margin-top:65px">
+ <h2 class="section-title">Nos services</h2>
+ <p class="subtitle">Toutes vos envies de voyage au même endroit.</p>
+ <div class="services">
+  <div class="service">
+   <div class="emoji">✈️</div>
+   <h3>Billets d'avion</h3>
+   <p>Recherchez des vols pour vos destinations préférées en Europe et dans le monde.</p>
   </div>
+  <div class="service">
+   <div class="emoji">🚆</div>
+   <h3>Billets de train</h3>
+   <p>Découvrez les trajets en train et préparez vos déplacements en Europe.</p>
+  </div>
+  <div class="service">
+   <div class="emoji">🏨</div>
+   <h3>Hôtels</h3>
+   <p>Découvrez des hébergements pour organiser votre séjour.</p>
+   <a href="https://www.google.com/travel/hotels" target="_blank" rel="noopener">Rechercher un hôtel</a>
+  </div>
+  <div class="service">
+   <div class="emoji">🌍</div>
+   <h3>Voyages en Europe</h3>
+   <p>Préparez vos vacances, vos déplacements professionnels et vos escapades.</p>
+  </div>
+ </div>
 </section>
 
-<!-- DESTINATIONS -->
-
-<section class="destinations" id="destinations">
-  <div class="container">
-
-    <h2 class="section-title" data-i18n="destTitle">
-      Destinations populaires
-    </h2>
-
-    <p class="section-description" data-i18n="destSubtitle">
-      L'Europe vous attend.
-    </p>
-
-    <div class="destination-grid">
-
-      <a href="#tickets" class="destination">
-        <span>🇫🇷</span>Paris
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇮🇹</span>Rome
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇪🇸</span>Barcelone
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇬🇧</span>Londres
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇩🇪</span>Berlin
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇵🇹</span>Lisbonne
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇬🇷</span>Athènes
-      </a>
-
-      <a href="#tickets" class="destination">
-        <span>🇳🇱</span>Amsterdam
-      </a>
-
-    </div>
-  </div>
+<section style="margin-top:55px" id="about">
+ <div class="about">
+  <h2 style="color:#092b50">Bienvenue chez EUROVOYAGE</h2>
+  <p>EUROVOYAGE est votre espace de recherche et d'organisation de voyages. Notre objectif est de vous accompagner dans la préparation de vos déplacements, avec des solutions simples pour rechercher vos vols, vos trains et vos hôtels.</p>
+  <p>Voyagez en toute simplicité et préparez votre prochaine destination avec nous.</p>
+ </div>
 </section>
 
-<!-- TICKETS -->
-
-<section id="tickets">
-  <div class="container">
-
-    <div class="search-card">
-
-      <h2 data-i18n="searchTitle">
-        🔎 Rechercher un billet
-      </h2>
-
-      <p data-i18n="searchSubtitle">
-        Indiquez votre trajet et choisissez votre moyen de transport.
-      </p>
-
-      <form id="travelForm">
-
-        <div class="form-group">
-          <label for="departure" data-i18n="departureLabel">
-            Ville de départ
-          </label>
-
-          <input type="text" id="departure"
-            data-i18n-placeholder="departurePlaceholder"
-            placeholder="Exemple : Nice" required>
-        </div>
-
-        <div class="form-group">
-          <label for="arrival" data-i18n="arrivalLabel">
-            Ville d'arrivée
-          </label>
-
-          <input type="text" id="arrival"
-            data-i18n-placeholder="arrivalPlaceholder"
-            placeholder="Exemple : Paris" required>
-        </div>
-
-        <div class="form-group">
-          <label for="travelDate" data-i18n="dateLabel">
-            Date de départ
-          </label>
-
-          <input type="date" id="travelDate" required>
-        </div>
-
-        <div class="form-group">
-          <label for="passengers" data-i18n="passengersLabel">
-            Nombre de voyageurs
-          </label>
-
-          <input type="number" id="passengers"
-            min="1" max="20" value="1" required>
-        </div>
-
-        <button type="button" class="search-button"
-          onclick="searchTravel('flight')"
-          data-i18n="flightButton">
-          ✈️ Rechercher un billet d'avion
-        </button>
-
-        <button type="button" class="search-button train-button"
-          onclick="searchTravel('train')"
-          data-i18n="trainButton">
-          🚆 Rechercher un billet de train
-        </button>
-
-      </form>
-
-      <p class="search-note" data-i18n="searchNote">
-        Les recherches vous dirigent vers des plateformes externes.
-        Vérifiez les prix, les disponibilités et les conditions
-        de réservation auprès de ces services.
-      </p>
-
-    </div>
-  </div>
+<section id="contact" style="margin-top:40px">
+ <div class="contact">
+  <h2>Besoin d'informations ?</h2>
+  <p>Vous avez une question concernant votre prochain voyage ?</p>
+  <p>Contactez notre agence pour obtenir des renseignements.</p>
+  <p><strong>EUROVOYAGE – Nice, France</strong></p>
+  <p>Adresse e-mail et téléphone : à compléter avant le lancement.</p>
+ </div>
 </section>
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-  <div class="container">
-
-    <div class="contact-card">
-
-      <h2 data-i18n="contactTitle">
-        📩 Contactez-nous
-      </h2>
-
-      <p data-i18n="contactText">
-        Une question ou une demande d'information ?
-        Envoyez-nous un message.
-      </p>
-
-      <form id="contactForm"
-        action="https://formspree.io/f/mvkalyyo"
-        method="POST">
-
-        <div class="form-group">
-          <label for="contactName" data-i18n="nameLabel">
-            Votre nom
-          </label>
-
-          <input id="contactName" type="text"
-            name="name" required
-            data-i18n-placeholder="namePlaceholder"
-            placeholder="Votre nom">
-        </div>
-
-        <div class="form-group">
-          <label for="contactEmail" data-i18n="emailLabel">
-            Votre adresse e-mail
-          </label>
-
-          <input id="contactEmail" type="email"
-            name="email" required
-            data-i18n-placeholder="emailPlaceholder"
-            placeholder="Votre adresse e-mail">
-        </div>
-
-        <div class="form-group">
-          <label for="contactSubject" data-i18n="subjectLabel">
-            Sujet
-          </label>
-
-          <input id="contactSubject" type="text"
-            name="subject" required
-            data-i18n-placeholder="subjectPlaceholder"
-            placeholder="Sujet">
-        </div>
-
-        <div class="form-group">
-          <label for="contactMessage" data-i18n="messageLabel">
-            Votre message
-          </label>
-
-          <textarea id="contactMessage"
-            name="message" required
-            data-i18n-placeholder="messagePlaceholder"
-            placeholder="Écrivez votre message..."></textarea>
-        </div>
-
-        <input type="text" name="_gotcha"
-          style="display:none" tabindex="-1" autocomplete="off">
-
-        <button type="submit" class="contact-button"
-          id="contactSubmit" data-i18n="sendButton">
-          Envoyer mon message
-        </button>
-
-        <p id="contactStatus" class="contact-status"
-          role="status" aria-live="polite"></p>
-
-      </form>
-
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
+</main>
 
 <footer>
-
-  <div class="footer-logo">
-    EURO <span>TRAVEL</span>
-  </div>
-
-  <p data-i18n="footerText">
-    Votre voyage commence ici.
-  </p>
-
-  <p>© 2026 EUROVOYAGE - All rights reserved</p>
-
-  <p>Nice, France</p>
-
+ <p>© 2026 EUROVOYAGE – Tous droits réservés.</p>
+ <p>Les réservations et paiements sont effectués sur les plateformes partenaires.</p>
 </footer>
 
 <script>
-
-/* COMPLETE LANGUAGE SYSTEM */
-
-const translations = {
-
-  fr: {
-    pageTitle: "EUROVOYAGE | EURO TRAVEL",
-    pageDescription: "EUROVOYAGE - Recherchez vos voyages en Europe et dans le monde. Vols et trains.",
-
-    navHome: "Accueil",
-    navServices: "Services",
-    navDestinations: "Destinations",
-    navTickets: "Billets",
-    navContact: "Contact",
-
-    heroTitle: "Voyagez facilement avec EUROVOYAGE",
-    heroText: "Découvrez les possibilités de voyage en Europe et dans le monde. Recherchez facilement vos billets d'avion et de train.",
-    heroButton: "Rechercher un billet",
-
-    welcomeTitle: "Bienvenue chez EUROVOYAGE",
-    welcomeText: "Votre espace de recherche de voyages. Comparez les options de transport et trouvez le trajet qui vous convient. Notre objectif est de rendre votre recherche simple et pratique.",
-
-    servicesTitle: "Nos services",
-    servicesSubtitle: "Préparez votre prochain voyage en quelques étapes.",
-    airTitle: "Voyages en avion",
-    airText: "Recherchez des vols vers vos destinations préférées.",
-    trainTitle: "Voyages en train",
-    trainText: "Découvrez les possibilités de voyages en train en Europe.",
-    worldTitle: "Destinations internationales",
-    worldText: "Explorez les villes et destinations pour vos prochaines vacances.",
-
-    destTitle: "Destinations populaires",
-    destSubtitle: "L'Europe vous attend.",
-
-    searchTitle: "🔎 Rechercher un billet",
-    searchSubtitle: "Indiquez votre trajet et choisissez votre moyen de transport.",
-    departureLabel: "Ville de départ",
-    departurePlaceholder: "Exemple : Nice",
-    arrivalLabel: "Ville d'arrivée",
-    arrivalPlaceholder: "Exemple : Paris",
-    dateLabel: "Date de départ",
-    passengersLabel: "Nombre de voyageurs",
-    flightButton: "✈️ Rechercher un billet d'avion",
-    trainButton: "🚆 Rechercher un billet de train",
-    searchNote: "Les recherches vous dirigent vers des plateformes externes. Vérifiez les prix, les disponibilités et les conditions de réservation auprès de ces services.",
-
-    contactTitle: "📩 Contactez-nous",
-    contactText: "Une question ou une demande d'information ? Envoyez-nous un message.",
-    nameLabel: "Votre nom",
-    namePlaceholder: "Votre nom",
-    emailLabel: "Votre adresse e-mail",
-    emailPlaceholder: "Votre adresse e-mail",
-    subjectLabel: "Sujet",
-    subjectPlaceholder: "Sujet",
-    messageLabel: "Votre message",
-    messagePlaceholder: "Écrivez votre message...",
-    sendButton: "Envoyer mon message",
-
-    footerText: "Votre voyage commence ici.",
-
-    errorFields: "Veuillez remplir tous les champs.",
-    errorCities: "Les villes de départ et d'arrivée doivent être différentes.",
-    errorDate: "Veuillez choisir une date future.",
-    errorPassengers: "Veuillez choisir entre 1 et 20 voyageurs.",
-    sending: "Envoi de votre message...",
-    success: "Votre message a bien été envoyé. Merci de nous avoir contactés !",
-    contactError: "Impossible d'envoyer votre message. Veuillez réessayer.",
-    flightQuery: "Vols de",
-    to: "à",
-    on: "le",
-    passengers: "voyageurs",
-    trainQuery: "Billets de train de"
-  },
-
-  en: {
-    pageTitle: "EUROVOYAGE | EURO TRAVEL",
-    pageDescription: "EUROVOYAGE - Search for travel across Europe and worldwide. Flights and trains.",
-
-    navHome: "Welcome",
-    navServices: "Services",
-    navDestinations: "Destinations",
-    navTickets: "Tickets",
-    navContact: "Contact",
-
-    heroTitle: "Travel with ease with EUROVOYAGE",
-    heroText: "Discover travel opportunities across Europe and around the world. Easily search for plane and train tickets.",
-    heroButton: "Search for a ticket",
-
-    welcomeTitle: "Welcome to EUROVOYAGE",
-    welcomeText: "Your travel search hub. Compare transport options and find the journey that suits you. Our goal is to make your travel search simple and convenient.",
-
-    servicesTitle: "Our services",
-    servicesSubtitle: "Prepare for your next trip in a few steps.",
-    airTitle: "Air travel",
-    airText: "Search for flights to your favorite destinations.",
-    trainTitle: "Train journeys",
-    trainText: "Discover train travel possibilities across Europe.",
-    worldTitle: "International destinations",
-    worldText: "Explore cities and destinations for your next holiday.",
-
-    destTitle: "Popular destinations",
-    destSubtitle: "Europe awaits you.",
-
-    searchTitle: "🔎 Search for a ticket",
-    searchSubtitle: "Enter your route and choose your mode of transport.",
-    departureLabel: "City of departure",
-    departurePlaceholder: "Example: Nice",
-    arrivalLabel: "Arrival city",
-    arrivalPlaceholder: "Example: Paris",
-    dateLabel: "Departure date",
-    passengersLabel: "Number of travelers",
-    flightButton: "✈️ Search for a plane ticket",
-    trainButton: "🚆 Search for a train ticket",
-    searchNote: "Searches direct you to external platforms. Please check prices, availability and booking conditions with those services.",
-
-    contactTitle: "📩 Contact us",
-    contactText: "A question or a request for information? Send us a message.",
-    nameLabel: "Your name",
-    namePlaceholder: "Your name",
-    emailLabel: "Your email address",
-    emailPlaceholder: "Your email address",
-    subjectLabel: "Subject",
-    subjectPlaceholder: "Subject",
-    messageLabel: "Your message",
-    messagePlaceholder: "Write your message...",
-    sendButton: "Send my message",
-
-    footerText: "Your journey begins here.",
-
-    errorFields: "Please fill in all fields.",
-    errorCities: "Departure and arrival cities must be different.",
-    errorDate: "Please choose a future date.",
-    errorPassengers: "Please select between 1 and 20 travelers.",
-    sending: "Sending your message...",
-    success: "Your message has been sent successfully. Thank you for contacting us!",
-    contactError: "Unable to send your message. Please try again.",
-    flightQuery: "Flights from",
-    to: "to",
-    on: "on",
-    passengers: "travelers",
-    trainQuery: "Train tickets from"
-  }
-
-};
-
-let currentLanguage = "fr";
-
-/* CHANGE LANGUAGE */
-
-function changeLanguage(language) {
-
-  if (!translations[language]) return;
-
-  currentLanguage = language;
-
-  const dictionary = translations[language];
-
-  document.documentElement.lang = language;
-
-  document.title = dictionary.pageTitle;
-
-  document.querySelector('meta[name="description"]')
-    .setAttribute("content", dictionary.pageDescription);
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-
-    const key = element.getAttribute("data-i18n");
-
-    if (dictionary[key] !== undefined) {
-      element.textContent = dictionary[key];
-    }
-
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-
-    const key = element.getAttribute("data-i18n-placeholder");
-
-    if (dictionary[key] !== undefined) {
-      element.placeholder = dictionary[key];
-    }
-
-  });
-
-  document.getElementById("frBtn").classList.toggle(
-    "active", language === "fr"
-  );
-
-  document.getElementById("enBtn").classList.toggle(
-    "active", language === "en"
-  );
-
-  try {
-    localStorage.setItem("eurovoyage-language", language);
-  } catch (error) {
-    // The site still works if browser storage is unavailable.
-  }
-
+function showTab(id,button){
+ document.querySelectorAll('.form').forEach(f=>f.classList.remove('active'));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ button.classList.add('active');
 }
 
-/* RESTORE LANGUAGE */
-
-try {
-  const savedLanguage = localStorage.getItem("eurovoyage-language");
-
-  if (savedLanguage === "fr" || savedLanguage === "en") {
-    changeLanguage(savedLanguage);
-  } else {
-    changeLanguage("fr");
-  }
-} catch (error) {
-  changeLanguage("fr");
+function searchTravel(event,type){
+ event.preventDefault();
+ const prefix=type==='flight'?'f':'t';
+ const from=document.getElementById(prefix+'-from').value.trim();
+ const to=document.getElementById(prefix+'-to').value.trim();
+ const date=document.getElementById(prefix+'-date').value;
+ const passengers=document.getElementById(prefix+'-passengers').value;
+ const query=type==='flight'
+  ? 'vol de '+from+' à '+to+' le '+date+' pour '+passengers+' voyageurs'
+  : 'train de '+from+' à '+to+' le '+date+' pour '+passengers+' voyageurs';
+ const url=type==='flight'
+  ? 'https://www.google.com/travel/flights?q='+encodeURIComponent(query)
+  : 'https://www.google.com/search?q='+encodeURIComponent(query+' billet train');
+ window.open(url,'_blank','noopener');
 }
-
-/* DATE VALIDATION */
-
-const dateInput = document.getElementById("travelDate");
-
-function getLocalDate() {
-
-  const now = new Date();
-
-  return [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    String(now.getDate()).padStart(2, "0")
-  ].join("-");
-
-}
-
-function updateMinimumDate() {
-  dateInput.min = getLocalDate();
-}
-
-updateMinimumDate();
-
-/* SEARCH FLIGHTS AND TRAINS */
-
-function searchTravel(type) {
-
-  const dictionary = translations[currentLanguage];
-
-  const departure = document.getElementById("departure").value.trim();
-  const arrival = document.getElementById("arrival").value.trim();
-  const date = dateInput.value;
-  const passengers = Number(document.getElementById("passengers").value);
-
-  if (!departure || !arrival || !date || !passengers) {
-    alert(dictionary.errorFields);
-    return;
-  }
-
-  if (departure.toLowerCase() === arrival.toLowerCase()) {
-    alert(dictionary.errorCities);
-    return;
-  }
-
-  if (date < getLocalDate()) {
-    alert(dictionary.errorDate);
-    return;
-  }
-
-  if (!Number.isInteger(passengers) || passengers < 1 || passengers > 20) {
-    alert(dictionary.errorPassengers);
-    return;
-  }
-
-  const route = type === "flight"
-    ? `${dictionary.flightQuery} ${departure} ${dictionary.to} ${arrival} ${dictionary.on} ${date}`
-    : `${dictionary.trainQuery} ${departure} ${dictionary.to} ${arrival} ${dictionary.on} ${date}`;
-
-  const query = encodeURIComponent(
-    route + `, ${passengers} ${dictionary.passengers}`
-  );
-
-  let url;
-
-  if (type === "flight") {
-  url = "https://www.google.com/travel/flights?q=" + query;
-} else {
-  url = "https://www.thetrainline.com/trains/" +
-    encodeURIComponent(departure) +
-    "-to-" +
-    encodeURIComponent(arrival);
-}
-
-window.open(url, "_blank", "noopener,noreferrer");
-}
-
-     
-
-  
-    
-  
-
-
-    
-    
-
-    
-        
-        
-      
-
-    
-        
-      
-        
-
-    
-
-  
-
-
-
-
-
-/* CONTACT FORM */
-
-const contactForm = document.getElementById("contactForm");
-const contactStatus = document.getElementById("contactStatus");
-const contactSubmit = document.getElementById("contactSubmit");
-
-contactForm.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const dictionary = translations[currentLanguage];
-
-  if (!contactForm.reportValidity()) return;
-
-  contactStatus.textContent = dictionary.sending;
-  contactStatus.className = "contact-status";
-
-  contactSubmit.disabled = true;
-
-  try {
-
-    const response = await fetch(contactForm.action, {
-
-      method: "POST",
-
-      body: new FormData(contactForm),
-
-      headers: {
-        "Accept": "application/json"
-      }
-
-    });
-
-    if (response.ok) {
-
-      contactStatus.textContent = dictionary.success;
-      contactStatus.className = "contact-status success";
-
-      contactForm.reset();
-
-    } else {
-
-      contactStatus.textContent = dictionary.contactError;
-      contactStatus.className = "contact-status error";
-
-    }
-
-  } catch (error) {
-
-    contactStatus.textContent = dictionary.contactError;
-    contactStatus.className = "contact-status error";
-
-  } finally {
-
-    contactSubmit.disabled = false;
-
-  }
-
-});
-
 </script>
 
 </body>
