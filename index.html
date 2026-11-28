@@ -1,29 +1,42 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="EUROVOYAGE - Votre projet de voyage en Europe. Découvrez nos services de transport aérien et ferroviaire.">
+  <meta name="description" content="EUROVOYAGE – Découvrez l'Europe autrement en avion et en train. Nouvelle expérience de voyage en préparation.">
   <title>EUROVOYAGE | Voyagez en Europe</title>
+  
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --navy: #10233f;
-      --blue: #1769aa;
-      --gold: #d5a94f;
-      --light: #f4f7fb;
-      --text: #243247;
+      --navy: #0f2238;
+      --navy-dark: #0a1929;
+      --gold: #d4a84b;
+      --gold-hover: #e0b85c;
+      --light: #f5f8fc;
+      --text: #1e2a3a;
+      --text-light: #e8eef6;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: var(--text);
-      background: white;
+      background: #ffffff;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* ========== HEADER ========== */
     header {
       background: var(--navy);
       color: white;
@@ -32,131 +45,193 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
     }
 
     .logo {
-      font-size: 25px;
+      font-size: 1.55rem;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      color: white;
     }
 
-    .logo span { color: var(--gold); }
+    .logo span {
+      color: var(--gold);
+    }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 28px;
       flex-wrap: wrap;
     }
 
     nav a {
-      color: white;
+      color: rgba(255,255,255,0.9);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
 
-    nav a:hover { color: var(--gold); }
+    nav a:hover {
+      color: var(--gold);
+    }
 
-    .language {
-      border: 1px solid var(--gold);
+    .lang-btn {
+      border: 1.5px solid var(--gold);
       background: transparent;
       color: white;
-      border-radius: 20px;
-      padding: 8px 13px;
+      border-radius: 30px;
+      padding: 7px 16px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      font-family: inherit;
     }
 
+    .lang-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ========== HERO ========== */
     .hero {
-      min-height: 490px;
-      padding: 90px 7%;
+      min-height: 88vh;
+      padding: 100px 7%;
       display: flex;
       align-items: center;
       color: white;
       background:
-        linear-gradient(90deg, rgba(10,28,52,.92), rgba(10,28,52,.45)),
-        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
+        linear-gradient(105deg, rgba(15,34,56,0.92) 0%, rgba(15,34,56,0.55) 100%),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
     }
 
-    .hero-content { max-width: 650px; }
+    .hero-content {
+      max-width: 680px;
+    }
 
     .eyebrow {
       color: var(--gold);
-      font-weight: bold;
-      letter-spacing: 3px;
-      font-size: 13px;
-      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(38px, 6vw, 64px);
-      line-height: 1.12;
-      margin-bottom: 20px;
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
     }
 
     .hero p {
-      font-size: 18px;
-      margin-bottom: 28px;
-      color: #edf2f8;
+      font-size: 1.15rem;
+      margin-bottom: 32px;
+      color: var(--text-light);
+      max-width: 540px;
+      line-height: 1.7;
     }
 
-    .button {
+    .btn {
       display: inline-block;
       background: var(--gold);
       color: var(--navy);
       text-decoration: none;
-      padding: 13px 24px;
-      border-radius: 5px;
-      font-weight: bold;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
     }
 
-    section { padding: 75px 7%; }
+    .btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212,168,75,0.35);
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 90px 7%;
+    }
 
     .section-heading {
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 40px;
+      max-width: 640px;
+      margin: 0 auto 50px;
     }
 
     .section-heading h2 {
       color: var(--navy);
-      font-size: 32px;
-      margin-bottom: 12px;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
     }
 
+    .section-heading p {
+      color: #4a5a6e;
+      font-size: 1.05rem;
+    }
+
+    /* ========== CARDS ========== */
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 28px;
     }
 
     .card {
-      border: 1px solid #e6ebf2;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
       background: white;
-      box-shadow: 0 8px 25px rgba(16,35,63,.06);
+      box-shadow: 0 10px 40px rgba(15,34,56,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #e8eef5;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(15,34,56,0.12);
     }
 
     .card img {
       width: 100%;
-      height: 190px;
+      height: 210px;
       object-fit: cover;
       display: block;
     }
 
-    .card-content { padding: 24px; }
+    .card-content {
+      padding: 28px;
+    }
 
     .card h3 {
       color: var(--navy);
-      font-size: 21px;
-      margin-bottom: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .card p { font-size: 15px; }
+    .card p {
+      font-size: 0.95rem;
+      color: #4a5a6e;
+      line-height: 1.65;
+    }
 
+    /* ========== NOTICE ========== */
     .notice {
       background: var(--light);
       text-align: center;
@@ -164,15 +239,19 @@
 
     .notice h2 {
       color: var(--navy);
-      font-size: 30px;
-      margin-bottom: 12px;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
     }
 
     .notice p {
-      max-width: 650px;
-      margin: 0 auto 22px;
+      max-width: 580px;
+      margin: 0 auto 28px;
+      color: #4a5a6e;
+      font-size: 1.05rem;
     }
 
+    /* ========== CONTACT ========== */
     .contact {
       background: var(--navy);
       color: white;
@@ -180,182 +259,240 @@
     }
 
     .contact h2 {
-      font-size: 32px;
-      margin-bottom: 12px;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
     }
 
-    .contact p {
-      max-width: 600px;
-      margin: 0 auto 22px;
-      color: #e2eaf4;
+    .contact > p {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      color: #c5d4e8;
+      font-size: 1.05rem;
     }
 
-    .contact a {
+    .email-box {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      padding: 16px 28px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,168,75,0.3);
+    }
+
+    .email-box a {
       color: var(--gold);
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
     }
 
+    .email-box a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== FOOTER ========== */
     footer {
-      background: #0a192d;
-      color: #cbd5e1;
+      background: var(--navy-dark);
+      color: #94a3b8;
       text-align: center;
-      padding: 22px;
-      font-size: 13px;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+      line-height: 1.7;
     }
 
-    @media (max-width: 750px) {
-      header { justify-content: center; text-align: center; }
-      nav { justify-content: center; gap: 13px; }
-      .hero { min-height: 430px; padding: 65px 7%; }
-      .cards { grid-template-columns: 1fr; }
-      section { padding: 55px 6%; }
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        justify-content: center;
+        text-align: center;
+        padding: 16px 5%;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .hero {
+        min-height: 75vh;
+        padding: 80px 6%;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .section-heading h2,
+      .notice h2,
+      .contact h2 {
+        font-size: 1.7rem;
+      }
     }
   </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">EURO<span>VOYAGE</span></div>
+  <!-- HEADER -->
+  <header>
+    <a href="#home" class="logo">EURO<span>VOYAGE</span></a>
 
-  <nav>
-    <a href="#home" data-fr="Accueil" data-en="Home">Accueil</a>
-    <a href="#services" data-fr="Nos services" data-en="Services">Nos services</a>
-    <a href="#destinations" data-fr="Destinations" data-en="Destinations">Destinations</a>
-    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
-    <button class="language" onclick="toggleLanguage()">EN / FR</button>
-  </nav>
-</header>
+    <nav>
+      <a href="#home" data-fr="Accueil" data-en="Home">Accueil</a>
+      <a href="#services" data-fr="Nos services" data-en="Our services">Nos services</a>
+      <a href="#destinations" data-fr="Destinations" data-en="Destinations">Destinations</a>
+      <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
+    </nav>
+  </header>
 
-<main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="eyebrow" data-fr="VOTRE VOYAGE COMMENCE ICI" data-en="YOUR JOURNEY STARTS HERE">
-        VOTRE VOYAGE COMMENCE ICI
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow" data-fr="VOTRE VOYAGE COMMENCE ICI" data-en="YOUR JOURNEY STARTS HERE">
+          VOTRE VOYAGE COMMENCE ICI
+        </div>
+
+        <h1 data-fr="Explorez l'Europe autrement." data-en="Explore Europe in a different way.">
+          Explorez l'Europe autrement.
+        </h1>
+
+        <p data-fr="EUROVOYAGE prépare une nouvelle expérience pour découvrir les destinations européennes en avion et en train."
+           data-en="EUROVOYAGE is preparing a new experience to discover European destinations by plane and train.">
+          EUROVOYAGE prépare une nouvelle expérience pour découvrir les destinations européennes en avion et en train.
+        </p>
+
+        <a href="#services" class="btn"
+           data-fr="Découvrir nos services"
+           data-en="Discover our services">
+          Découvrir nos services
+        </a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-heading">
+        <h2 data-fr="Nos services" data-en="Our services">Nos services</h2>
+        <p data-fr="Une nouvelle façon de préparer vos déplacements en Europe."
+           data-en="A new way to plan your journeys across Europe.">
+          Une nouvelle façon de préparer vos déplacements en Europe.
+        </p>
       </div>
 
-      <h1 data-fr="Explorez l'Europe autrement."
-          data-en="Discover Europe your way.">
-        Explorez l'Europe autrement.
-      </h1>
+      <div class="cards">
+        <!-- Card 1 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Avion dans le ciel">
+          <div class="card-content">
+            <h3 data-fr="Voyages en avion" data-en="Air travel">Voyages en avion</h3>
+            <p data-fr="Préparez vos prochains voyages et découvrez les possibilités de transport aérien en Europe."
+               data-en="Plan your next trips and discover air travel options in Europe.">
+              Préparez vos prochains voyages et découvrez les possibilités de transport aérien en Europe.
+            </p>
+          </div>
+        </article>
 
-      <p data-fr="EUROVOYAGE prépare une nouvelle expérience pour découvrir les destinations européennes en avion et en train."
-         data-en="EUROVOYAGE is preparing a new experience to discover European destinations by plane and train.">
-        EUROVOYAGE prépare une nouvelle expérience pour découvrir les destinations européennes en avion et en train.
+        <!-- Card 2 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80" alt="Train sur une voie ferrée">
+          <div class="card-content">
+            <h3 data-fr="Voyages en train" data-en="Train journeys">Voyages en train</h3>
+            <p data-fr="Découvrez les trajets ferroviaires et les destinations accessibles en train à travers l'Europe."
+               data-en="Discover railway journeys and destinations accessible by train across Europe.">
+              Découvrez les trajets ferroviaires et les destinations accessibles en train à travers l'Europe.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Ville européenne">
+          <div class="card-content">
+            <h3 data-fr="Destinations européennes" data-en="European destinations">Destinations européennes</h3>
+            <p data-fr="Inspirez-vous et trouvez votre prochaine destination parmi les plus belles villes d'Europe."
+               data-en="Get inspired and find your next destination among the beautiful cities of Europe.">
+              Inspirez-vous et trouvez votre prochaine destination parmi les plus belles villes d'Europe.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOTICE / DESTINATIONS -->
+    <section class="notice" id="destinations">
+      <h2 data-fr="L'Europe vous attend" data-en="Europe is waiting for you">
+        L'Europe vous attend
+      </h2>
+      <p data-fr="De Paris à Rome, de Nice à Londres, préparez vos prochaines découvertes avec EUROVOYAGE."
+         data-en="From Paris to Rome, from Nice to London, plan your next discoveries with EUROVOYAGE.">
+        De Paris à Rome, de Nice à Londres, préparez vos prochaines découvertes avec EUROVOYAGE.
       </p>
-
-      <a href="#services" class="button"
-         data-fr="Découvrir nos services"
-         data-en="Discover our services">
-        Découvrir nos services
+      <a href="#contact" class="btn"
+         data-fr="Nous contacter"
+         data-en="Contact us">
+        Nous contacter
       </a>
-    </div>
-  </section>
+    </section>
 
-  <section id="services">
-    <div class="section-heading">
-      <h2 data-fr="Nos services" data-en="Our services">Nos services</h2>
-      <p data-fr="Une nouvelle façon de préparer vos déplacements en Europe."
-         data-en="A new way to plan your journeys across Europe.">
-        Une nouvelle façon de préparer vos déplacements en Europe.
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2 data-fr="Contactez EUROVOYAGE" data-en="Contact EUROVOYAGE">
+        Contactez EUROVOYAGE
+      </h2>
+
+      <p data-fr="Vous souhaitez obtenir des informations sur notre lancement ou nos futurs services ? Écrivez-nous."
+         data-en="Would you like information about our launch or future services? Write to us.">
+        Vous souhaitez obtenir des informations sur notre lancement ou nos futurs services ? Écrivez-nous.
       </p>
-    </div>
 
-    <div class="cards">
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Avion dans le ciel">
-        <div class="card-content">
-          <h3 data-fr="Voyages en avion" data-en="Air travel">Voyages en avion</h3>
-          <p data-fr="Préparez vos prochains voyages et découvrez les possibilités de transport aérien en Europe."
-             data-en="Plan your next trip and explore air travel options across Europe.">
-            Préparez vos prochains voyages et découvrez les possibilités de transport aérien en Europe.
-          </p>
-        </div>
-      </article>
+      <div class="email-box">
+        <a href="mailto:contact@eurovoyage.fr">contact@eurovoyage.fr</a>
+      </div>
+    </section>
+  </main>
 
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80" alt="Train sur une voie ferrée">
-        <div class="card-content">
-          <h3 data-fr="Voyages en train" data-en="Train travel">Voyages en train</h3>
-          <p data-fr="Découvrez les trajets ferroviaires et les destinations accessibles en train."
-             data-en="Discover railway journeys and destinations accessible by train.">
-            Découvrez les trajets ferroviaires et les destinations accessibles en train.
-          </p>
-        </div>
-      </article>
+  <!-- FOOTER -->
+  <footer>
+    © <span id="year"></span> EUROVOYAGE — 
+    <span data-fr="Tous droits réservés." data-en="All rights reserved.">
+      Tous droits réservés.
+    </span>
+    <br>
+    <span data-fr="Site de présentation – réservations et ventes en préparation."
+          data-en="Presentation website – bookings and sales in preparation.">
+      Site de présentation – réservations et ventes en préparation.
+    </span>
+  </footer>
 
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Ville européenne">
-        <div class="card-content">
-          <h3 data-fr="Destinations européennes" data-en="European destinations">
-            Destinations européennes
-          </h3>
-          <p data-fr="Inspirez-vous et trouvez votre prochaine destination parmi les belles villes d'Europe."
-             data-en="Get inspired and find your next destination among Europe's beautiful cities.">
-            Inspirez-vous et trouvez votre prochaine destination parmi les belles villes d'Europe.
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
+  <script>
+    let currentLang = "fr";
 
-  <section class="notice" id="destinations">
-    <h2 data-fr="L'Europe vous attend" data-en="Europe is waiting for you">
-      L'Europe vous attend
-    </h2>
-    <p data-fr="De Paris à Rome, de Nice à Londres, préparez vos prochaines découvertes avec EUROVOYAGE."
-       data-en="From Paris to Rome, from Nice to London, plan your next discoveries with EUROVOYAGE.">
-      De Paris à Rome, de Nice à Londres, préparez vos prochaines découvertes avec EUROVOYAGE.
-    </p>
-    <a href="#contact" class="button"
-       data-fr="Nous contacter"
-       data-en="Contact us">Nous contacter</a>
-  </section>
+    function toggleLanguage() {
+      currentLang = currentLang === "fr" ? "en" : "fr";
+      document.documentElement.lang = currentLang;
 
-  <section class="contact" id="contact">
-    <h2 data-fr="Contactez EUROVOYAGE" data-en="Contact EUROVOYAGE">
-      Contactez EUROVOYAGE
-    </h2>
+      // Change all bilingual texts
+      document.querySelectorAll("[data-fr][data-en]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + currentLang);
+      });
 
-    <p data-fr="Vous souhaitez obtenir des informations sur notre lancement ou nos futurs services ? Écrivez-nous."
-       data-en="Would you like information about our launch or upcoming services? Get in touch.">
-      Vous souhaitez obtenir des informations sur notre lancement ou nos futurs services ? Écrivez-nous.
-    </p>
+      // Update language button
+      document.getElementById("langBtn").textContent = currentLang === "fr" ? "EN" : "FR";
+    }
 
-    <p>
-      <span data-fr="E-mail :" data-en="Email:">E-mail :</span>
-      <a href="mailto:CONTACT@VOTRE-EMAIL.FR">CONTACT@VOTRE-EMAIL.FR</a>
-    </p>
-  </section>
-</main>
-
-<footer>
-  © <span id="year"></span> EUROVOYAGE — 
-  <span data-fr="Tous droits réservés." data-en="All rights reserved.">
-    Tous droits réservés.
-  </span>
-  <br>
-  <span data-fr="Site de présentation – réservations et ventes en préparation."
-        data-en="Presentation website – bookings and sales are being prepared.">
-    Site de présentation – réservations et ventes en préparation.
-  </span>
-</footer>
-
-<script>
-  let currentLanguage = "fr";
-
-  function toggleLanguage() {
-    currentLanguage = currentLanguage === "fr" ? "en" : "fr";
-
-    document.documentElement.lang = currentLanguage;
-
-    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
-      element.textContent = element.getAttribute("data-" + currentLanguage);
-    });
-  }
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>
