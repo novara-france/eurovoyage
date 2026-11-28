@@ -1236,8 +1236,13 @@ function searchTravel(type) {
 
   } else {
 
-    url = "https://www.google.com/search?q=" +
-      query + encodeURIComponent(" Trainline SNCF Connect");
+    url = } else {
+    url = "https://www.thetrainline.com/trains/" +
+        encodeURIComponent(departure) +
+        "-to-" +
+        encodeURIComponent(arrival);
+}
+    
 
   }
 
